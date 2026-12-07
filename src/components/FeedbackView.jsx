@@ -124,6 +124,7 @@ export default function FeedbackView({ feedbacks, onAddFeedback, onClearFeedback
               <input
                 id="fb-name"
                 type="text"
+                maxLength={80}
                 className="input"
                 placeholder="Mis. Andi / Pejuang NIP"
                 value={name}
@@ -158,6 +159,7 @@ export default function FeedbackView({ feedbacks, onAddFeedback, onClearFeedback
             <textarea
               id="fb-msg"
               rows={4}
+              maxLength={1000}
               required
               className="input"
               placeholder="Tuliskan reviu, saran fitur, atau nomor soal yang perlu diperiksa..."
@@ -247,7 +249,8 @@ export default function FeedbackView({ feedbacks, onAddFeedback, onClearFeedback
                   </div>
 
                   <div style={{ color: '#f59e0b', fontSize: '0.9rem', marginBottom: 6 }}>
-                    {'★'.repeat(fb.rating)}{'☆'.repeat(5 - fb.rating)}
+                    {'★'.repeat(Math.min(5, Math.max(1, Number(fb.rating) || 5)))}
+                    {'☆'.repeat(5 - Math.min(5, Math.max(1, Number(fb.rating) || 5)))}
                   </div>
 
                   <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>{fb.message}</p>

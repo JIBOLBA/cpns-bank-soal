@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bookmark,
   Briefcase,
@@ -17,6 +17,7 @@ import {
 import { FORMASI_SOURCE } from '../data/formasi2026';
 
 const PAGE_SIZE = 20;
+let cachedPayload = null;
 
 function formatRupiah(num) {
   if (typeof num !== 'number' || Number.isNaN(num)) return '-';
@@ -24,10 +25,11 @@ function formatRupiah(num) {
 }
 
 export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat }) {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!cachedPayload);
   const [loadError, setLoadError] = useState(null);
-  const [items, setItems] = useState([]);
-  const [reqDict, setReqDict] = useState({});
+  const [items, setItems] = useState(() => cachedPayload?.items || []);
+  const [reqDict, setReqDict] = useState(() => cachedPayload?.reqDict || {});
+  const [fetchedAt, setFetchedAt] = useState(() => cachedPayload?.fetchedAt || null);
 
   const [instansiFilter, setInstansiFilter] = useState('ALL');
   const [jabatanSearch, setJabatanSearch] = useState('');
@@ -36,34 +38,62 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
   const [pendidikanSearch, setPendidikanSearch] = useState('');
   const [onlySaved, setOnlySaved] = useState(false);
   const [page, setPage] = useState(1);
-  const [selectedId, setSelectedId] = useState(null);
+  const [selectedId, setSelectedId] = useState(() => cachedPayload?.items?.[0]?.id || null);
+
+  const deferredJabatan = useDeferredValue(jabatanSearch);
+  const deferredLokasi = useDeferredValue(lokasiSearch);
+  const deferredPendidikan = useDeferredValue(pendidikanSearch);
+  const detailRef = useRef(null);
+
+  const savedSet = useMemo(() => new Set(savedFormasi), [savedFormasi]);
 
   useEffect(() => {
-    let active = true;
+    if (cachedPayload) return;
+    const controller = new AbortController();
     setLoading(true);
-    fetch(`${import.meta.env.BASE_URL}data/formasi2026.json`)
+
+    fetch(`${import.meta.env.BASE_URL}data/formasi2026.json`, { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error(`Gagal memuat data formasi (HTTP ${res.status})`);
         return res.json();
       })
       .then((data) => {
-        if (!active) return;
-        const loadedItems = data.items || [];
-        setItems(loadedItems);
-        setReqDict(data.reqDict || {});
-        if (loadedItems.length > 0) {
-          setSelectedId(loadedItems[0].id);
-        }
+        const rawItems = Array.isArray(data.items) ? data.items : [];
+        const normalized = rawItems.map((f) => {
+          const jabatan = f.jabatan ?? '';
+          const instansi = f.instansi ?? '';
+          const penempatan = f.penempatan ?? '';
+          const pendidikan = f.pendidikan ?? '';
+          return {
+            ...f,
+            jabatan,
+            instansi,
+            penempatan,
+            pendidikan,
+            jenisFormasi: f.jenisFormasi ?? 'UMUM',
+            _jabatanLower: `${jabatan} ${instansi}`.toLowerCase(),
+            _lokasiLower: penempatan.toLowerCase(),
+            _pendidikanLower: pendidikan.toLowerCase(),
+          };
+        });
+        cachedPayload = {
+          items: normalized,
+          reqDict: data.reqDict || {},
+          fetchedAt: data.fetchedAt || null,
+        };
+        setItems(normalized);
+        setReqDict(cachedPayload.reqDict);
+        setFetchedAt(cachedPayload.fetchedAt);
+        if (normalized.length > 0) setSelectedId(normalized[0].id);
         setLoading(false);
       })
       .catch((err) => {
-        if (!active) return;
+        if (err.name === 'AbortError') return;
         setLoadError(err.message);
         setLoading(false);
       });
-    return () => {
-      active = false;
-    };
+
+    return () => controller.abort();
   }, []);
 
   const instansiList = useMemo(() => {
@@ -75,22 +105,20 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
   }, [items]);
 
   const filtered = useMemo(() => {
-    const jkw = jabatanSearch.trim().toLowerCase();
-    const lkw = lokasiSearch.trim().toLowerCase();
-    const pkw = pendidikanSearch.trim().toLowerCase();
+    const jkw = deferredJabatan.trim().toLowerCase();
+    const lkw = deferredLokasi.trim().toLowerCase();
+    const pkw = deferredPendidikan.trim().toLowerCase();
 
     return items.filter((f) => {
       if (instansiFilter !== 'ALL' && f.instansi !== instansiFilter) return false;
       if (jenisFilter !== 'ALL' && f.jenisFormasi !== jenisFilter) return false;
-      if (onlySaved && !savedFormasi.includes(f.id)) return false;
-      if (jkw && !f.jabatan.toLowerCase().includes(jkw) && !f.instansi.toLowerCase().includes(jkw)) {
-        return false;
-      }
-      if (lkw && !f.penempatan.toLowerCase().includes(lkw)) return false;
-      if (pkw && !f.pendidikan.toLowerCase().includes(pkw)) return false;
+      if (onlySaved && !savedSet.has(f.id)) return false;
+      if (jkw && !f._jabatanLower.includes(jkw)) return false;
+      if (lkw && !f._lokasiLower.includes(lkw)) return false;
+      if (pkw && !f._pendidikanLower.includes(pkw)) return false;
       return true;
     });
-  }, [items, instansiFilter, jabatanSearch, lokasiSearch, jenisFilter, pendidikanSearch, onlySaved, savedFormasi]);
+  }, [items, instansiFilter, deferredJabatan, deferredLokasi, jenisFilter, deferredPendidikan, onlySaved, savedSet]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -113,12 +141,19 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
     setPage(1);
   };
 
+  const handleSelectCard = (id) => {
+    setSelectedId(id);
+    if (typeof window !== 'undefined' && window.innerWidth <= 900 && detailRef.current) {
+      detailRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   if (loading) {
     return (
       <div style={{ marginTop: 24 }}>
         <div className="card" style={{ textAlign: 'center', padding: '56px 20px' }}>
-          <Loader2 size={28} color="var(--accent)" style={{ marginBottom: 10 }} />
-          <p style={{ fontWeight: 700, marginBottom: 4 }}>Memuat 21.429 Data Formasi Resmi SSCASN 2026...</p>
+          <Loader2 size={28} color="var(--accent)" className="spin-icon" style={{ marginBottom: 10 }} />
+          <p style={{ fontWeight: 700, marginBottom: 4 }}>Memuat Data Formasi Resmi SSCASN 2026...</p>
           <p style={{ color: 'var(--text-light)', fontSize: '0.88rem' }}>
             Data diambil dari arsip resmi SSCASN BKN (Seleksi CASN Nasional 2026).
           </p>
@@ -154,11 +189,16 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
             <span className="badge badge-TWK">DAFTAR FORMASI CASN 2026</span>
             <span className="badge badge-neutral">
               {items.length.toLocaleString('id-ID')} Formasi • {instansiList.length} Instansi
             </span>
+            {fetchedAt && (
+              <span className="badge badge-neutral">
+                Diperbarui: {new Date(fetchedAt).toLocaleDateString('id-ID')}
+              </span>
+            )}
           </div>
           <h2 className="section-title" style={{ marginBottom: 4 }}>
             Cari Formasi yang Dicari
@@ -181,6 +221,7 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
         <button
           type="button"
           className={`btn btn-sm ${onlySaved ? 'btn-warning' : 'btn-outline'}`}
+          aria-pressed={onlySaved}
           onClick={() => {
             setOnlySaved((v) => !v);
             setPage(1);
@@ -195,10 +236,11 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
       <div className="card" style={{ marginBottom: 18 }}>
         <div className="grid-3" style={{ gap: 12 }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-light)', marginBottom: 4 }}>
+            <label htmlFor="f-instansi" style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-light)', marginBottom: 4 }}>
               Instansi
             </label>
             <select
+              id="f-instansi"
               className="select"
               style={{ width: '100%' }}
               value={instansiFilter}
@@ -217,12 +259,13 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-light)', marginBottom: 4 }}>
+            <label htmlFor="f-jabatan" style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-light)', marginBottom: 4 }}>
               Nama Jabatan
             </label>
             <div className="search-input-wrap">
               <Search size={16} />
               <input
+                id="f-jabatan"
                 type="text"
                 className="input"
                 placeholder="Mis. Penelaah, Auditor, Jaksa..."
@@ -236,10 +279,11 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-light)', marginBottom: 4 }}>
+            <label htmlFor="f-lokasi" style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-light)', marginBottom: 4 }}>
               Lokasi Formasi
             </label>
             <input
+              id="f-lokasi"
               type="text"
               className="input"
               placeholder="Mis. Jakarta, Kalimantan, Papua..."
@@ -252,10 +296,11 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-light)', marginBottom: 4 }}>
+            <label htmlFor="f-jenis" style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-light)', marginBottom: 4 }}>
               Jenis Formasi
             </label>
             <select
+              id="f-jenis"
               className="select"
               style={{ width: '100%' }}
               value={jenisFilter}
@@ -274,10 +319,11 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-light)', marginBottom: 4 }}>
+            <label htmlFor="f-pendidikan" style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-light)', marginBottom: 4 }}>
               Nama Pendidikan / Jurusan
             </label>
             <input
+              id="f-pendidikan"
               type="text"
               className="input"
               placeholder="Mis. S-1 TEKNIK INFORMATIKA, S-1 HUKUM..."
@@ -321,40 +367,49 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {paginated.map((item) => {
               const isSelected = selectedFormasi?.id === item.id;
-              const isSaved = savedFormasi.includes(item.id);
+              const isSaved = savedSet.has(item.id);
               return (
-                <button
+                <article
                   key={item.id}
-                  type="button"
-                  onClick={() => setSelectedId(item.id)}
                   className="card"
                   style={{
-                    textAlign: 'left',
-                    width: '100%',
                     borderColor: isSelected ? 'var(--accent)' : 'var(--border)',
-                    boxShadow: isSelected ? '0 0 0 2px rgba(37, 99, 235, 0.18)' : 'var(--shadow-sm)',
+                    boxShadow: isSelected ? '0 0 0 2px rgba(37, 99, 235, 0.22)' : 'var(--shadow-sm)',
                     background: isSelected ? 'var(--primary-soft)' : 'var(--surface)',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 6 }}>
-                    <h3 style={{ fontSize: '0.98rem', fontWeight: 800, color: 'var(--primary)' }}>
-                      {item.jabatan}
-                    </h3>
-                    {isSaved && <Bookmark size={16} color="#d97706" fill="#d97706" />}
-                  </div>
-                  <div style={{ fontSize: '0.88rem', fontWeight: 700, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <Building2 size={14} color="var(--text-light)" />
-                    {item.instansi}
-                  </div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-light)', marginBottom: 10 }}>
-                    {item.penempatan}
-                  </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                    <span className="badge badge-TWK">{item.tipe}</span>
-                    <span className="badge badge-neutral">{item.jenisFormasi}</span>
-                    <span className="badge badge-TKP">{item.kebutuhan} kebutuhan</span>
-                  </div>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectCard(item.id)}
+                    style={{
+                      textAlign: 'left',
+                      width: '100%',
+                      background: 'none',
+                      border: 'none',
+                      padding: 0,
+                      color: 'inherit',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 6 }}>
+                      <h3 style={{ fontSize: '0.98rem', fontWeight: 800, color: 'var(--primary)' }}>
+                        {item.jabatan}
+                      </h3>
+                      {isSaved && <Bookmark size={16} color="var(--warning)" fill="currentColor" />}
+                    </div>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 700, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <Building2 size={14} color="var(--text-light)" />
+                      {item.instansi}
+                    </div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-light)', marginBottom: 10 }}>
+                      {item.penempatan}
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      <span className="badge badge-TWK">{item.tipe}</span>
+                      <span className="badge badge-neutral">{item.jenisFormasi}</span>
+                      <span className="badge badge-TKP">{item.kebutuhan ?? '-'} kebutuhan</span>
+                    </div>
+                  </button>
+                </article>
               );
             })}
 
@@ -385,7 +440,7 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
 
           {/* Right Column: Detail Panel */}
           {selectedFormasi && (
-            <div className="card" style={{ position: 'sticky', top: 86 }}>
+            <div ref={detailRef} className="card" style={{ position: 'sticky', top: 86 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, marginBottom: 12 }}>
                 <div>
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
@@ -403,14 +458,15 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
                 <button
                   type="button"
                   className="btn btn-outline btn-sm"
+                  aria-pressed={savedSet.has(selectedFormasi.id)}
                   onClick={() => toggleSaveFormasi(selectedFormasi.id)}
                 >
                   <Bookmark
                     size={15}
-                    color={savedFormasi.includes(selectedFormasi.id) ? '#d97706' : 'currentColor'}
-                    fill={savedFormasi.includes(selectedFormasi.id) ? '#d97706' : 'none'}
+                    color={savedSet.has(selectedFormasi.id) ? 'var(--warning)' : 'currentColor'}
+                    fill={savedSet.has(selectedFormasi.id) ? 'currentColor' : 'none'}
                   />
-                  {savedFormasi.includes(selectedFormasi.id) ? 'Ditargetkan' : 'Tandai Target'}
+                  {savedSet.has(selectedFormasi.id) ? 'Ditargetkan' : 'Tandai Target'}
                 </button>
               </div>
 
@@ -419,7 +475,7 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
                   <div style={{ fontSize: '0.76rem', color: 'var(--text-light)', display: 'flex', alignItems: 'center', gap: 5 }}>
                     <Users size={13} /> Kebutuhan
                   </div>
-                  <div style={{ fontWeight: 700 }}>{selectedFormasi.kebutuhan} Formasi</div>
+                  <div style={{ fontWeight: 700 }}>{selectedFormasi.kebutuhan ?? '-'} Formasi</div>
                 </div>
                 <div style={{ background: 'var(--bg)', padding: 12, borderRadius: 10 }}>
                   <div style={{ fontSize: '0.76rem', color: 'var(--text-light)', display: 'flex', alignItems: 'center', gap: 5 }}>
@@ -430,7 +486,9 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
                 <div style={{ background: 'var(--bg)', padding: 12, borderRadius: 10 }}>
                   <div style={{ fontSize: '0.76rem', color: 'var(--text-light)' }}>Rentang Usia</div>
                   <div style={{ fontWeight: 700 }}>
-                    {selectedFormasi.usiaMin} – {selectedFormasi.usiaMax} tahun
+                    {selectedFormasi.usiaMin != null && selectedFormasi.usiaMax != null
+                      ? `${selectedFormasi.usiaMin} – ${selectedFormasi.usiaMax} tahun`
+                      : '-'}
                   </div>
                 </div>
                 <div style={{ background: 'var(--bg)', padding: 12, borderRadius: 10 }}>

@@ -137,13 +137,14 @@ export default function AdminView({ currentUser, feedbacks, onDeleteFeedback }) 
       ],
       ...(category === 'TKP'
         ? {
-            optionScores: {
-              A: correctKey === 'A' ? 5 : 4,
-              B: correctKey === 'B' ? 5 : 3,
-              C: correctKey === 'C' ? 5 : 2,
-              D: correctKey === 'D' ? 5 : 1,
-              E: correctKey === 'E' ? 5 : 3,
-            },
+            optionScores: (() => {
+              const others = ['A', 'B', 'C', 'D', 'E'].filter((k) => k !== correctKey);
+              const scores = { [correctKey]: 5 };
+              [4, 3, 2, 1].forEach((val, i) => {
+                scores[others[i]] = val;
+              });
+              return scores;
+            })(),
           }
         : { correctKey }),
       explanation: explanation.trim() || 'Ditambahkan melalui Panel Admin.',

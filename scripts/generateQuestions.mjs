@@ -146,18 +146,18 @@ function generateTWK(startNum, count) {
   const kataBakuPairs = [
     ['analisis', 'analisa'], ['apotek', 'apotik'], ['asas', 'azas'], ['atlet', 'atlit'],
     ['atmosfer', 'atmosfir'], ['efektif', 'efektip'], ['efektivitas', 'efektifitas'], ['ekosistem', 'ekosistim'],
-    ['ekspor', 'eksport'], ['elite', 'elit'], ['februari', 'pebruari'], ['formal', 'formil'],
+    ['ekspor', 'eksport'], ['ekstra', 'extra'], ['februari', 'pebruari'], ['diagnosis', 'diagnosa'],
     ['frekuensi', 'frekwensi'], ['gizi', 'gisi'], ['hierarki', 'hirarki'], ['hipotesis', 'hipotesa'],
-    ['ijazah', 'ijasah'], ['izin', 'ijin'], ['impor', 'import'], ['indera', 'indra'],
+    ['ijazah', 'ijasah'], ['izin', 'ijin'], ['impor', 'import'], ['antre', 'antri'],
     ['inovatif', 'inovatip'], ['jadwal', 'jadual'], ['jenazah', 'jenasah'], ['jenderal', 'jendral'],
     ['karier', 'karir'], ['kategori', 'katagori'], ['kompleks', 'komplek'], ['konkret', 'kongkrit'],
     ['kreativitas', 'kreatifitas'], ['kualitas', 'kwalitas'], ['kuantitas', 'kwantitas'], ['kuitansi', 'kwitansi'],
-    ['legalisasi', 'legalisir'], ['manajemen', 'managemen'], ['metode', 'metoda'], ['miliar', 'milyar'],
+    ['cedera', 'cidera'], ['manajemen', 'managemen'], ['metode', 'metoda'], ['miliar', 'milyar'],
     ['modern', 'moderen'], ['nasihat', 'nasehat'], ['objektif', 'obyektif'], ['otomatis', 'automatis'],
     ['paham', 'faham'], ['paradoks', 'paradox'], ['praktik', 'praktek'], ['provinsi', 'propinsi'],
     ['risiko', 'resiko'], ['sekretaris', 'sekertaris'], ['sintesis', 'sintesa'], ['sistem', 'sistim'],
     ['standar', 'standart'], ['subjektif', 'subyektif'], ['teknik', 'tehnik'], ['terampil', 'trampil'],
-    ['ubah', 'rubah'], ['utang', 'hutang'], ['zaman', 'jaman'], ['zona', 'sona'],
+    ['azab', 'adzab'], ['utang', 'hutang'], ['zaman', 'jaman'], ['zona', 'sona'],
   ];
 
   // Bank nilai Integritas KPK (9 Nilai Integritas)
@@ -270,10 +270,11 @@ function generateTWK(startNum, count) {
   for (let i = 0; i < kataBakuPairs.length; i++) {
     const [baku, nonBaku] = kataBakuPairs[i];
     const otherPairs = shuffle(kataBakuPairs.filter(([b]) => b !== baku)).slice(0, 4);
+    const pairDisplay = i % 2 === 0 ? `${baku}/${nonBaku}` : `${nonBaku}/${baku}`;
     addQ(
       'Bahasa Indonesia',
       i % 3 === 0 ? 'Mudah' : 'Sedang',
-      `Manakah di antara kata berikut yang penulisannya BAKU sesuai Kamus Besar Bahasa Indonesia (KBBI) dan EYD V (terkait kata "${baku}/${nonBaku}")?`,
+      `Manakah di antara pernyataan berikut yang memuat penulisan kata BAKU sesuai KBBI dan EYD V (terkait "${pairDisplay}")?`,
       `Penulisan yang benar adalah "${baku}" (bukan "${nonBaku}")`,
       otherPairs.map(([b, nb]) => `Penulisan yang benar adalah "${nb}" (bukan "${b}")`),
       `Sesuai kaidah KBBI dan EYD V, bentuk baku adalah "${baku}", sedangkan "${nonBaku}" merupakan bentuk tidak baku.`
@@ -584,8 +585,13 @@ function generateTIU(startNum, count) {
     const xVal = (pct / 100) * baseA;
     const num = [1, 2, 3][i % 3];
     const den = [4, 5, 6][Math.floor(i / 5) % 3];
-    const baseB = den * (10 + (i % 12));
-    const yVal = (num / den) * baseB;
+    let baseB = den * (10 + (i % 12));
+    let yVal = (num / den) * baseB;
+    // Hindari rasio 2x agar opsi 'x = 2y' dan '2x = y' tidak bentrok dengan 'x > y' / 'x < y'
+    while (xVal === 2 * yVal || yVal === 2 * xVal) {
+      baseB += den;
+      yVal = (num / den) * baseB;
+    }
 
     let relation = 'x = y';
     if (xVal > yVal) relation = 'x > y';
@@ -897,7 +903,7 @@ function generateTKP(startNum, count) {
     for (const ctx of asp.contexts) {
       for (const sit of asp.situations) {
         if (results.length >= count) break;
-        const question = `Pada saat ${ctx}, ${sit}. Sikap yang paling tepat Anda lakukan adalah...`;
+        const question = `Saat Anda terlibat dalam ${ctx}, ${sit}. Sikap yang paling tepat Anda lakukan adalah...`;
         if (usedQuestions.has(question)) continue;
         usedQuestions.add(question);
 

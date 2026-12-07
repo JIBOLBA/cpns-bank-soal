@@ -218,8 +218,8 @@ export default function App() {
   const appBgUrl = `${import.meta.env.BASE_URL}app-bg.jpg`;
   const appBgOverlay =
     theme === 'dark'
-      ? 'linear-gradient(rgba(11, 17, 32, 0.88), rgba(11, 17, 32, 0.92))'
-      : 'linear-gradient(rgba(248, 250, 252, 0.84), rgba(248, 250, 252, 0.90))';
+      ? 'linear-gradient(rgba(11, 17, 32, 0.90), rgba(11, 17, 32, 0.94))'
+      : 'linear-gradient(rgba(248, 250, 252, 0.92), rgba(248, 250, 252, 0.96))';
 
   return (
     <div
@@ -250,6 +250,8 @@ export default function App() {
                 <button
                   key={item.id}
                   type="button"
+                  aria-label={item.label}
+                  aria-current={activeTab === item.id ? 'page' : undefined}
                   className={`nav-btn ${activeTab === item.id ? 'active' : ''}`}
                   onClick={() => setActiveTab(item.id)}
                 >

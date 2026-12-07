@@ -10,7 +10,8 @@
   --primary-hover: #1e40af;
   --primary-soft: #eff6ff;
   --accent: #2563eb;
-  --success: #059669;
+  --success: #047857;
+  --success-solid: #047857;
   --success-soft: #ecfdf5;
   --warning: #d97706;
   --warning-soft: #fffbeb;
@@ -23,6 +24,7 @@
 }
 
 [data-theme='dark'] {
+  color-scheme: dark;
   --bg: #0b1120;
   --surface: #111827;
   --surface-muted: #1e293b;
@@ -31,10 +33,11 @@
   --text-light: #94a3b8;
   --border: #334155;
   --primary: #60a5fa;
-  --primary-hover: #3b82f6;
+  --primary-hover: #2563eb;
   --primary-soft: rgba(37, 99, 235, 0.22);
-  --accent: #3b82f6;
+  --accent: #1d4ed8;
   --success: #34d399;
+  --success-solid: #047857;
   --success-soft: rgba(16, 185, 129, 0.18);
   --warning: #fbbf24;
   --warning-soft: rgba(245, 158, 11, 0.2);
@@ -109,8 +112,40 @@ button {
 }
 
 input,
-select {
+select,
+textarea {
   font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-icon {
+  animation: spin 1s linear infinite;
 }
 
 .tabular-nums {
@@ -168,6 +203,12 @@ select {
   display: flex;
   align-items: center;
   gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-btn {
@@ -181,6 +222,8 @@ select {
   color: var(--text-muted);
   font-weight: 600;
   font-size: 0.9rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
@@ -291,12 +334,12 @@ select {
 }
 
 .btn-success {
-  background: var(--success);
+  background: var(--success-solid);
   color: white;
 }
 
 .btn-success:hover {
-  background: #047857;
+  background: #065f46;
 }
 
 .btn-warning {
@@ -552,15 +595,21 @@ select {
 }
 
 .num-btn.answered {
-  background: var(--success);
-  border-color: var(--success);
+  background: var(--success-solid);
+  border-color: var(--success-solid);
   color: white;
 }
 
 .num-btn.flagged {
-  background: #f59e0b;
-  border-color: #f59e0b;
+  background: #b45309;
+  border-color: #b45309;
   color: white;
+}
+
+.cat-topbar {
+  position: sticky;
+  top: 74px;
+  z-index: 30;
 }
 
 .footer {
@@ -585,7 +634,7 @@ select {
   .formasi-layout {
     grid-template-columns: 1fr;
   }
-  .nav-btn span {
-    display: none;
+  .btn-sm {
+    min-height: 40px;
   }
 }

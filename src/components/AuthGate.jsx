@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff, GraduationCap, LogIn, Moon, ShieldCheck, Sun, UserPlus } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, GraduationCap, LogIn, Moon, Shield, Sun } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 async function hashPassword(password) {
@@ -10,74 +10,25 @@ async function hashPassword(password) {
       .map((b) => b.toString(16).padStart(2, '0'))
       .join('');
   }
-  return btoa(unescape(encodeURIComponent(password)));
+  return '';
 }
 
 const ADMIN_EMAIL = 'admin@siapcpns.id';
-const ADMIN_DEFAULT_PASS = 'Alugoreng12';
-
-async function loadUsers() {
-  let users = [];
-  try {
-    users = JSON.parse(localStorage.getItem('cpns_users') || '[]');
-  } catch {
-    users = [];
-  }
-  const adminHash = await hashPassword(ADMIN_DEFAULT_PASS);
-  const existingIndex = users.findIndex((u) => u.email === ADMIN_EMAIL);
-  if (existingIndex === -1) {
-    users = [
-      {
-        id: 'admin-default',
-        name: 'Administrator SiapCPNS',
-        email: ADMIN_EMAIL,
-        targetInstansi: 'Admin Pengelola',
-        role: 'admin',
-        passwordHash: adminHash,
-        createdAt: new Date().toISOString(),
-      },
-      ...users,
-    ];
-    saveUsers(users);
-  } else if (users[existingIndex].passwordHash !== adminHash) {
-    users[existingIndex] = {
-      ...users[existingIndex],
-      role: 'admin',
-      passwordHash: adminHash,
-    };
-    saveUsers(users);
-  }
-  return users;
-}
-
-function saveUsers(users) {
-  localStorage.setItem('cpns_users', JSON.stringify(users));
-}
+const ADMIN_PASS_SHA256 = '98a49dcabcca6c49c21358546aa5fd8b60fa8252ee91d07e98b1a86300ce8166';
 
 export default function AuthGate({ onAuthenticated, onClose, theme, onToggleTheme }) {
-  const [mode, setMode] = useState('login'); // 'login' | 'register'
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [targetInstansi, setTargetInstansi] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-
-  const switchMode = (nextMode) => {
-    setMode(nextMode);
-    setError('');
-    setPassword('');
-    setConfirmPassword('');
-  };
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
     const normalizedEmail = email.trim().toLowerCase();
     if (!normalizedEmail || !password) {
-      setError('Mohon isi email dan kata sandi.');
+      setError('Mohon isi email dan kata sandi admin.');
       return;
     }
 
@@ -89,147 +40,48 @@ export default function AuthGate({ onAuthenticated, onClose, theme, onToggleThem
           password,
         });
         if (authErr) {
-          setError(
-            authErr.message === 'Invalid login credentials'
-              ? 'Email atau kata sandi salah.'
-              : authErr.message
-          );
+          setError('Email atau kata sandi salah.');
           setSubmitting(false);
           return;
         }
         const authUser = data.user;
         const { data: profile } = await supabase
           .from('profiles')
-          .select('name, email, target_instansi, role')
+          .select('name, email, role')
           .eq('id', authUser.id)
           .maybeSingle();
 
+        if (profile?.role !== 'admin') {
+          await supabase.auth.signOut();
+          setError('Akun ini tidak memiliki akses Administrator.');
+          setSubmitting(false);
+          return;
+        }
+
         onAuthenticated({
           id: authUser.id,
-          name: profile?.name || authUser.user_metadata?.name || 'Pejuang CASN',
-          email: profile?.email || authUser.email,
-          role: profile?.role || 'user',
-          targetInstansi: profile?.target_instansi || authUser.user_metadata?.target_instansi || '',
+          name: profile.name || 'Administrator',
+          email: profile.email || authUser.email,
+          role: 'admin',
         });
         return;
       }
 
-      const users = await loadUsers();
-      const user = users.find((u) => u.email === normalizedEmail);
-      if (!user) {
-        setError('Email belum terdaftar. Silakan daftar akun terlebih dahulu.');
-        setSubmitting(false);
-        return;
-      }
       const hashed = await hashPassword(password);
-      if (user.passwordHash !== hashed) {
-        setError('Kata sandi salah. Periksa kembali kata sandi Anda.');
+      if (normalizedEmail !== ADMIN_EMAIL || hashed !== ADMIN_PASS_SHA256) {
+        setError('Email atau kata sandi admin salah.');
         setSubmitting(false);
         return;
       }
 
-      const sessionUser = {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role || (user.email === ADMIN_EMAIL ? 'admin' : 'user'),
-        targetInstansi: user.targetInstansi || '',
-      };
-      onAuthenticated(sessionUser);
-    } catch {
-      setError('Terjadi kendala saat memproses login.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleRegister = async (e) => {
-    e.preventDefault();
-    setError('');
-    const cleanName = name.trim();
-    const normalizedEmail = email.trim().toLowerCase();
-
-    if (cleanName.length < 2) {
-      setError('Nama lengkap minimal 2 karakter.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
-      setError('Format email tidak valid.');
-      return;
-    }
-    if (password.length < 6) {
-      setError('Kata sandi minimal 6 karakter.');
-      return;
-    }
-    if (password !== confirmPassword) {
-      setError('Konfirmasi kata sandi tidak cocok.');
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      if (isSupabaseConfigured && supabase) {
-        const { data, error: signUpErr } = await supabase.auth.signUp({
-          email: normalizedEmail,
-          password,
-          options: {
-            data: {
-              name: cleanName,
-              target_instansi: targetInstansi.trim(),
-            },
-          },
-        });
-        if (signUpErr) {
-          setError(signUpErr.message);
-          setSubmitting(false);
-          return;
-        }
-        if (data.user && !data.session) {
-          setError('Pendaftaran berhasil! Silakan cek inbox email Anda untuk verifikasi sebelum login.');
-          setMode('login');
-          setSubmitting(false);
-          return;
-        }
-        if (data.user) {
-          onAuthenticated({
-            id: data.user.id,
-            name: cleanName,
-            email: normalizedEmail,
-            role: 'user',
-            targetInstansi: targetInstansi.trim(),
-          });
-        }
-        return;
-      }
-
-      const users = await loadUsers();
-      if (users.some((u) => u.email === normalizedEmail)) {
-        setError('Email sudah terdaftar. Silakan masuk menggunakan akun Anda.');
-        setSubmitting(false);
-        return;
-      }
-
-      const passwordHash = await hashPassword(password);
-      const newUser = {
-        id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}`,
-        name: cleanName,
-        email: normalizedEmail,
-        targetInstansi: targetInstansi.trim(),
-        role: 'user',
-        passwordHash,
-        createdAt: new Date().toISOString(),
-      };
-
-      saveUsers([...users, newUser]);
       onAuthenticated({
-        id: newUser.id,
-        name: newUser.name,
-        email: newUser.email,
-        role: newUser.role,
-        targetInstansi: newUser.targetInstansi,
+        id: 'admin-default',
+        name: 'Administrator SiapCPNS',
+        email: ADMIN_EMAIL,
+        role: 'admin',
       });
     } catch {
-      setError('Gagal menyimpan pendaftaran. Pastikan penyimpanan browser aktif.');
+      setError('Terjadi kendala saat memproses login admin.');
     } finally {
       setSubmitting(false);
     }
@@ -249,7 +101,7 @@ export default function AuthGate({ onAuthenticated, onClose, theme, onToggleThem
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: '24px 16px',
+        padding: '64px 16px 24px',
         backgroundColor: 'var(--bg)',
         backgroundImage: `${overlay}, url("${bgUrl}")`,
         backgroundSize: 'cover',
@@ -257,9 +109,10 @@ export default function AuthGate({ onAuthenticated, onClose, theme, onToggleThem
         backgroundRepeat: 'no-repeat',
       }}
     >
-      <div style={{ position: 'fixed', top: 16, right: 16, display: 'flex', gap: 8 }}>
+      <div style={{ position: 'fixed', top: 16, right: 16, display: 'flex', gap: 8, zIndex: 10 }}>
         {onClose && (
           <button type="button" className="btn btn-outline btn-sm" onClick={onClose}>
+            <ArrowLeft size={15} />
             Kembali ke Website
           </button>
         )}
@@ -274,7 +127,7 @@ export default function AuthGate({ onAuthenticated, onClose, theme, onToggleThem
         </button>
       </div>
 
-      <div className="card" style={{ maxWidth: 460, width: '100%', padding: 28, boxShadow: 'var(--shadow-lg)' }}>
+      <div className="card" style={{ maxWidth: 420, width: '100%', padding: 28, boxShadow: 'var(--shadow-lg)' }}>
         <div style={{ textAlign: 'center', marginBottom: 20 }}>
           <div
             className="brand-icon"
@@ -282,44 +135,17 @@ export default function AuthGate({ onAuthenticated, onClose, theme, onToggleThem
           >
             <GraduationCap size={26} />
           </div>
-          <h1 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--primary)', marginBottom: 4 }}>
-            SiapCPNS
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+            <span className="badge badge-TWK">
+              <Shield size={12} /> PORTAL ADMIN
+            </span>
+          </div>
+          <h1 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--primary)', marginBottom: 4 }}>
+            Login Administrator SiapCPNS
           </h1>
-          <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-            Bank Soal 1.020+ SKD, Simulasi CAT, & 21.429 Formasi CASN 2026
+          <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+            Masuk untuk mengelola bank soal draf & moderasi saran pengguna.
           </p>
-        </div>
-
-        {/* Mode Tabs */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 8,
-            background: 'var(--surface-muted)',
-            padding: 5,
-            borderRadius: 12,
-            marginBottom: 18,
-          }}
-        >
-          <button
-            type="button"
-            className={`btn btn-sm ${mode === 'login' ? 'btn-primary' : ''}`}
-            style={mode !== 'login' ? { background: 'transparent', color: 'var(--text-muted)' } : undefined}
-            onClick={() => switchMode('login')}
-          >
-            <LogIn size={15} />
-            Masuk
-          </button>
-          <button
-            type="button"
-            className={`btn btn-sm ${mode === 'register' ? 'btn-primary' : ''}`}
-            style={mode !== 'register' ? { background: 'transparent', color: 'var(--text-muted)' } : undefined}
-            onClick={() => switchMode('register')}
-          >
-            <UserPlus size={15} />
-            Daftar Akun
-          </button>
         </div>
 
         {error && (
@@ -339,66 +165,35 @@ export default function AuthGate({ onAuthenticated, onClose, theme, onToggleThem
           </div>
         )}
 
-        <form onSubmit={mode === 'login' ? handleLogin : handleRegister}>
-          {mode === 'register' && (
-            <div style={{ marginBottom: 12 }}>
-              <label htmlFor="auth-name" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, marginBottom: 4 }}>
-                Nama Lengkap
-              </label>
-              <input
-                id="auth-name"
-                type="text"
-                className="input"
-                required
-                placeholder="Masukkan nama lengkap Anda"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
-          )}
-
+        <form onSubmit={handleLogin}>
           <div style={{ marginBottom: 12 }}>
-            <label htmlFor="auth-email" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, marginBottom: 4 }}>
-              Alamat Email
+            <label htmlFor="admin-email" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, marginBottom: 4 }}>
+              Email Admin
             </label>
             <input
-              id="auth-email"
+              id="admin-email"
               type="email"
+              autoComplete="email"
               className="input"
               required
-              placeholder="nama@email.com"
+              placeholder="admin@siapcpns.id"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
 
-          {mode === 'register' && (
-            <div style={{ marginBottom: 12 }}>
-              <label htmlFor="auth-instansi" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, marginBottom: 4 }}>
-                Target Instansi (Opsional)
-              </label>
-              <input
-                id="auth-instansi"
-                type="text"
-                className="input"
-                placeholder="Mis. Kementerian Keuangan, Kejaksaan RI..."
-                value={targetInstansi}
-                onChange={(e) => setTargetInstansi(e.target.value)}
-              />
-            </div>
-          )}
-
-          <div style={{ marginBottom: 12 }}>
-            <label htmlFor="auth-password" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, marginBottom: 4 }}>
+          <div style={{ marginBottom: 16 }}>
+            <label htmlFor="admin-password" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, marginBottom: 4 }}>
               Kata Sandi
             </label>
             <div style={{ position: 'relative' }}>
               <input
-                id="auth-password"
+                id="admin-password"
                 type={showPass ? 'text' : 'password'}
+                autoComplete="current-password"
                 className="input"
                 required
-                placeholder={mode === 'register' ? 'Minimal 6 karakter' : 'Masukkan kata sandi'}
+                placeholder="Masukkan kata sandi admin"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 style={{ paddingRight: 40 }}
@@ -423,52 +218,11 @@ export default function AuthGate({ onAuthenticated, onClose, theme, onToggleThem
             </div>
           </div>
 
-          {mode === 'register' && (
-            <div style={{ marginBottom: 16 }}>
-              <label htmlFor="auth-confirm" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, marginBottom: 4 }}>
-                Konfirmasi Kata Sandi
-              </label>
-              <input
-                id="auth-confirm"
-                type={showPass ? 'text' : 'password'}
-                className="input"
-                required
-                placeholder="Ulangi kata sandi"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-              />
-            </div>
-          )}
-
-          <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: 4 }} disabled={submitting}>
-            {mode === 'login' ? <LogIn size={16} /> : <UserPlus size={16} />}
-            {submitting
-              ? 'Memproses...'
-              : mode === 'login'
-              ? 'Masuk ke SiapCPNS'
-              : 'Daftar & Mulai Belajar'}
+          <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={submitting}>
+            <LogIn size={16} />
+            {submitting ? 'Memeriksa...' : 'Masuk sebagai Admin'}
           </button>
         </form>
-
-        <div
-          style={{
-            marginTop: 16,
-            paddingTop: 12,
-            borderTop: '1px solid var(--border)',
-            fontSize: '0.78rem',
-            color: 'var(--text-light)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 6,
-          }}
-        >
-          <ShieldCheck size={14} color="var(--success)" style={{ flexShrink: 0 }} />
-          <span>
-            {isSupabaseConfigured
-              ? 'Terhubung ke Cloud Database. Progres & skor tersimpan aman lintas perangkat.'
-              : 'Mode Lokal (Browser). Tambahkan Supabase URL & Key untuk sinkronisasi lintas perangkat.'}
-          </span>
-        </div>
       </div>
     </div>
   );
