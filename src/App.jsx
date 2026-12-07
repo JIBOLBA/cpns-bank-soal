@@ -11,6 +11,7 @@ import {
   History,
   Home,
   Layers,
+  MessageSquare,
   QrCode,
   ShieldCheck,
   Trash2,
@@ -23,6 +24,7 @@ import CatSimulationView from './components/CatSimulationView';
 import TimelineView from './components/TimelineView';
 import FormasiView from './components/FormasiView';
 import SupportModal from './components/SupportModal';
+import FeedbackView from './components/FeedbackView';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -48,6 +50,25 @@ export default function App() {
       return [];
     }
   });
+  const [feedbacks, setFeedbacks] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('cpns_feedbacks') || '[]');
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('cpns_feedbacks', JSON.stringify(feedbacks));
+    } catch {
+      // Abaikan jika penyimpanan penuh / mode privat
+    }
+  }, [feedbacks]);
+
+  const handleAddFeedback = (entry) => {
+    setFeedbacks((prev) => [entry, ...prev].slice(0, 50));
+  };
 
   useEffect(() => {
     try {
@@ -103,6 +124,7 @@ export default function App() {
     { id: 'formasi', label: 'Formasi', icon: Briefcase },
     { id: 'timeline', label: 'Jadwal 2026', icon: Calendar },
     { id: 'history', label: 'Riwayat Skor', icon: History },
+    { id: 'feedback', label: 'Saran & Reviu', icon: MessageSquare },
   ];
 
   return (
@@ -357,6 +379,14 @@ export default function App() {
 
         {activeTab === 'timeline' && <TimelineView onGoToCat={() => setActiveTab('cat')} />}
 
+        {activeTab === 'feedback' && (
+          <FeedbackView
+            feedbacks={feedbacks}
+            onAddFeedback={handleAddFeedback}
+            onClearFeedbacks={() => setFeedbacks([])}
+          />
+        )}
+
         {activeTab === 'history' && (
           <div style={{ marginTop: 24 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
@@ -428,23 +458,42 @@ export default function App() {
       <footer className="footer">
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
           <span>SiapCPNS — Bank Soal & Simulasi CAT SKD CPNS (100% Gratis)</span>
-          <button
-            type="button"
-            onClick={() => setSupportOpen(true)}
-            style={{
-              background: 'none',
-              border: 'none',
-              color: '#dc2626',
-              fontWeight: 600,
-              fontSize: '0.85rem',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-            }}
-          >
-            <Heart size={14} fill="#dc2626" />
-            Dukung via QRIS
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <button
+              type="button"
+              onClick={() => setActiveTab('feedback')}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: 'var(--primary)',
+                fontWeight: 600,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+              }}
+            >
+              <MessageSquare size={14} />
+              Kotak Saran & Reviu
+            </button>
+            <button
+              type="button"
+              onClick={() => setSupportOpen(true)}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: '#dc2626',
+                fontWeight: 600,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+              }}
+            >
+              <Heart size={14} fill="#dc2626" />
+              Dukung via QRIS
+            </button>
+          </div>
         </div>
       </footer>
 
