@@ -62,6 +62,15 @@ export default function App() {
   };
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_title: `SiapCPNS - ${activeTab}`,
+        page_path: `${import.meta.env.BASE_URL}${activeTab === 'home' ? '' : activeTab}`,
+      });
+    }
+  }, [activeTab]);
+
+  useEffect(() => {
     try {
       localStorage.setItem('cpns_bookmarks', JSON.stringify(bookmarks));
     } catch {
