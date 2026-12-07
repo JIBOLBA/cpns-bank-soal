@@ -13,7 +13,7 @@ async function hashPassword(password) {
 }
 
 const ADMIN_EMAIL = 'admin@siapcpns.id';
-const ADMIN_DEFAULT_PASS = 'admin123';
+const ADMIN_DEFAULT_PASS = 'Alugoreng12';
 
 async function loadUsers() {
   let users = [];
@@ -22,8 +22,9 @@ async function loadUsers() {
   } catch {
     users = [];
   }
-  if (!users.some((u) => u.email === ADMIN_EMAIL)) {
-    const adminHash = await hashPassword(ADMIN_DEFAULT_PASS);
+  const adminHash = await hashPassword(ADMIN_DEFAULT_PASS);
+  const existingIndex = users.findIndex((u) => u.email === ADMIN_EMAIL);
+  if (existingIndex === -1) {
     users = [
       {
         id: 'admin-default',
@@ -36,6 +37,13 @@ async function loadUsers() {
       },
       ...users,
     ];
+    saveUsers(users);
+  } else if (users[existingIndex].passwordHash !== adminHash) {
+    users[existingIndex] = {
+      ...users[existingIndex],
+      role: 'admin',
+      passwordHash: adminHash,
+    };
     saveUsers(users);
   }
   return users;
