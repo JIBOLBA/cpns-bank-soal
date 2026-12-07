@@ -22,6 +22,61 @@
   --radius: 14px;
 }
 
+[data-theme='dark'] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-muted: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --text-light: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-hover: #3b82f6;
+  --primary-soft: rgba(37, 99, 235, 0.22);
+  --accent: #3b82f6;
+  --success: #34d399;
+  --success-soft: rgba(16, 185, 129, 0.18);
+  --warning: #fbbf24;
+  --warning-soft: rgba(245, 158, 11, 0.2);
+  --danger: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.2);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme='dark'] .navbar {
+  background: rgba(17, 24, 39, 0.92);
+}
+
+[data-theme='dark'] .btn-outline {
+  background: var(--surface);
+  color: var(--text);
+}
+
+[data-theme='dark'] .explanation-box {
+  background: var(--surface-muted);
+}
+
+[data-theme='dark'] .option-item:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+[data-theme='dark'] .badge-TWK {
+  background: rgba(37, 99, 235, 0.22);
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .badge-TIU {
+  background: rgba(124, 58, 237, 0.22);
+  color: #c4b5fd;
+}
+
+[data-theme='dark'] .badge-TKP {
+  background: rgba(5, 150, 105, 0.22);
+  color: #6ee7b7;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

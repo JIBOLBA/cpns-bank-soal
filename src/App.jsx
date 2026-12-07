@@ -12,8 +12,10 @@ import {
   Home,
   Layers,
   MessageSquare,
+  Moon,
   QrCode,
   ShieldCheck,
+  Sun,
   Trash2,
 } from 'lucide-react';
 import { CATEGORIES, QUESTIONS } from './data/questions';
@@ -29,6 +31,27 @@ import FeedbackView from './components/FeedbackView';
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [supportOpen, setSupportOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem('cpns_theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+      if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+      }
+    } catch {
+      // Abaikan
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('cpns_theme', theme);
+    } catch {
+      // Abaikan
+    }
+  }, [theme]);
   const [bookmarks, setBookmarks] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('cpns_bookmarks') || '[]');
@@ -155,11 +178,21 @@ export default function App() {
             })}
             <button
               type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? 'Aktifkan Mode Terang' : 'Aktifkan Mode Gelap'}
+              title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
+            >
+              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+              <span>{theme === 'dark' ? 'Terang' : 'Gelap'}</span>
+            </button>
+            <button
+              type="button"
               className="btn btn-sm"
-              style={{ background: '#fef2f2', color: '#dc2626', borderColor: '#fecaca' }}
+              style={{ background: 'var(--danger-soft)', color: 'var(--danger)', borderColor: 'transparent' }}
               onClick={() => setSupportOpen(true)}
             >
-              <Heart size={15} fill="#dc2626" />
+              <Heart size={15} fill="currentColor" />
               <span>Dukung</span>
             </button>
           </nav>
@@ -270,8 +303,8 @@ export default function App() {
                   alignItems: 'center',
                   flexWrap: 'wrap',
                   gap: 16,
-                  background: '#f8fbff',
-                  borderColor: '#bfdbfe',
+                  background: 'var(--primary-soft)',
+                  borderColor: 'var(--border)',
                 }}
               >
                 <div>
@@ -318,8 +351,8 @@ export default function App() {
                   alignItems: 'center',
                   flexWrap: 'wrap',
                   gap: 14,
-                  background: '#fffafb',
-                  borderColor: '#fecdd3',
+                  background: 'var(--surface)',
+                  borderColor: 'var(--border)',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
