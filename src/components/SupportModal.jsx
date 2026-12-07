@@ -96,10 +96,6 @@ export default function SupportModal({ isOpen, onClose }) {
           Dukung via Saweria (saweria.co/SIAPCPNS)
           <ExternalLink size={15} />
         </a>
-
-        <p style={{ fontSize: '0.78rem', color: 'var(--text-light)', textAlign: 'center', marginTop: 10 }}>
-          Mendukung pembayaran QRIS, GoPay, OVO, DANA, dan ShopeePay langsung di Saweria.
-        </p>
       </div>
     </div>
   );
