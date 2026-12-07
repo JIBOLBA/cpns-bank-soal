@@ -1,0 +1,270 @@
+import React, { useEffect, useState } from 'react';
+import {
+  Award,
+  BookOpen,
+  CheckCircle2,
+  ClipboardCheck,
+  GraduationCap,
+  History,
+  Home,
+  Layers,
+  ShieldCheck,
+  Trash2,
+} from 'lucide-react';
+import { CATEGORIES, QUESTIONS } from './data/questions';
+import BankSoalView from './components/BankSoalView';
+import PracticeView from './components/PracticeView';
+import CatSimulationView from './components/CatSimulationView';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('home');
+  const [bookmarks, setBookmarks] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('cpns_bookmarks') || '[]');
+    } catch {
+      return [];
+    }
+  });
+  const [history, setHistory] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('cpns_cat_history') || '[]');
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem('cpns_bookmarks', JSON.stringify(bookmarks));
+  }, [bookmarks]);
+
+  useEffect(() => {
+    localStorage.setItem('cpns_cat_history', JSON.stringify(history));
+  }, [history]);
+
+  const toggleBookmark = (id) => {
+    setBookmarks((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+  };
+
+  const handleSaveResult = (result) => {
+    setHistory((prev) => [result, ...prev].slice(0, 20));
+  };
+
+  const navItems = [
+    { id: 'home', label: 'Beranda', icon: Home },
+    { id: 'bank', label: 'Bank Soal', icon: BookOpen },
+    { id: 'practice', label: 'Mode Latihan', icon: Layers },
+    { id: 'cat', label: 'Simulasi CAT', icon: ClipboardCheck },
+    { id: 'history', label: 'Riwayat Skor', icon: History },
+  ];
+
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <header className="navbar">
+        <div className="container navbar-inner">
+          <button type="button" className="brand" onClick={() => setActiveTab('home')}>
+            <span className="brand-icon">
+              <GraduationCap size={20} />
+            </span>
+            <span>SiapCPNS</span>
+          </button>
+
+          <nav className="nav-links" aria-label="Navigasi Utama">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`nav-btn ${activeTab === item.id ? 'active' : ''}`}
+                  onClick={() => setActiveTab(item.id)}
+                >
+                  <Icon size={17} />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+
+      <main className="container" style={{ flex: 1 }}>
+        {activeTab === 'home' && (
+          <>
+            <section className="hero">
+              <div className="hero-badge">
+                <ShieldCheck size={15} />
+                Persiapan Seleksi Kompetensi Dasar (SKD) CPNS
+              </div>
+              <h1>Kuasai Bank Soal CPNS & Simulasi CAT BKN dalam Satu Platform</h1>
+              <p>
+                Pelajari soal-soal terkurasi TWK, TIU, dan TKP lengkap dengan kunci jawaban, bobot penilaian resmi,
+                pembahasan mendalam, serta simulasi ujian CAT berwaktu.
+              </p>
+              <div className="hero-actions">
+                <button type="button" className="btn btn-white" onClick={() => setActiveTab('cat')}>
+                  <ClipboardCheck size={17} />
+                  Mulai Simulasi CAT
+                </button>
+                <button type="button" className="btn btn-outline-light" onClick={() => setActiveTab('bank')}>
+                  <BookOpen size={17} />
+                  Jelajahi Bank Soal ({QUESTIONS.length} Soal)
+                </button>
+              </div>
+            </section>
+
+            <section style={{ marginTop: 28 }}>
+              <h2 className="section-title">Struktur Materi & Nilai Ambang Batas SKD Resmi</h2>
+              <div className="grid-3">
+                {Object.values(CATEGORIES).map((cat) => {
+                  const available = QUESTIONS.filter((q) => q.category === cat.id).length;
+                  return (
+                    <div key={cat.id} className="card">
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+                        <span className={`badge badge-${cat.id}`}>{cat.shortName}</span>
+                        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-light)' }}>
+                          {available} Soal Tersedia
+                        </span>
+                      </div>
+                      <h3 style={{ fontSize: '1.08rem', fontWeight: 700, marginBottom: 6 }}>{cat.name}</h3>
+                      <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: 14 }}>
+                        {cat.description}
+                      </p>
+                      <div
+                        style={{
+                          padding: '10px 12px',
+                          borderRadius: 10,
+                          background: 'var(--bg)',
+                          fontSize: '0.83rem',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <span>Ambang Batas Ujian Asli:</span>
+                        <strong>
+                          {cat.passingGradeFull} ({cat.fullCount} soal)
+                        </strong>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section style={{ marginTop: 28 }}>
+              <div className="grid-2">
+                <div className="card">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+                    <CheckCircle2 size={20} color="#059669" />
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>Mode Belajar Fleksibel</h3>
+                  </div>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: 14 }}>
+                    Gunakan <strong>Bank Soal</strong> untuk mencari topik spesifik (misalnya Pancasila, Deret Angka, atau
+                    Pelayanan Publik) dan simpan soal sulit ke daftar bookmark Anda.
+                  </p>
+                  <button type="button" className="btn btn-outline btn-sm" onClick={() => setActiveTab('practice')}>
+                    Coba Mode Latihan
+                  </button>
+                </div>
+
+                <div className="card">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+                    <Award size={20} color="#2563eb" />
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>Evaluasi Passing Grade Otomatis</h3>
+                  </div>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: 14 }}>
+                    Setiap sesi Simulasi CAT otomatis menghitung skor per subtes (TWK, TIU, TKP) dan menyimpannya ke
+                    riwayat perkembangan belajar Anda di browser.
+                  </p>
+                  <button type="button" className="btn btn-outline btn-sm" onClick={() => setActiveTab('history')}>
+                    Lihat Riwayat Skor ({history.length})
+                  </button>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+
+        {activeTab === 'bank' && (
+          <BankSoalView bookmarks={bookmarks} toggleBookmark={toggleBookmark} />
+        )}
+
+        {activeTab === 'practice' && <PracticeView />}
+
+        {activeTab === 'cat' && <CatSimulationView onSaveResult={handleSaveResult} />}
+
+        {activeTab === 'history' && (
+          <div style={{ marginTop: 24 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+              <div>
+                <h2 className="section-title" style={{ marginBottom: 4 }}>
+                  Riwayat Skor Simulasi CAT
+                </h2>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
+                  Pantau perkembangan skor TWK, TIU, dan TKP Anda dari waktu ke waktu.
+                </p>
+              </div>
+              {history.length > 0 && (
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => setHistory([])}>
+                  <Trash2 size={15} />
+                  Hapus Riwayat
+                </button>
+              )}
+            </div>
+
+            {history.length === 0 ? (
+              <div className="card" style={{ textAlign: 'center', padding: '48px 20px' }}>
+                <p style={{ fontWeight: 700, marginBottom: 6 }}>Belum ada riwayat simulasi</p>
+                <p style={{ color: 'var(--text-light)', fontSize: '0.9rem', marginBottom: 16 }}>
+                  Selesaikan minimal satu kali Simulasi CAT untuk melihat rekaman skor Anda di sini.
+                </p>
+                <button type="button" className="btn btn-primary" onClick={() => setActiveTab('cat')}>
+                  Mulai Simulasi Sekarang
+                </button>
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {history.map((item) => (
+                  <div
+                    key={item.id}
+                    className="card"
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: 14,
+                    }}
+                  >
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                        <span className={`badge ${item.passedAll ? 'badge-success' : 'badge-danger'}`}>
+                          {item.passedAll ? 'LULUS PG' : 'BELUM LULUS PG'}
+                        </span>
+                        <span style={{ fontSize: '0.84rem', color: 'var(--text-light)' }}>{item.date}</span>
+                      </div>
+                      <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>
+                        Total Skor: <span className="tabular-nums">{item.total}</span> / {item.maxTotal}
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                      <span className="badge badge-TWK">TWK: {item.scores.TWK}</span>
+                      <span className="badge badge-TIU">TIU: {item.scores.TIU}</span>
+                      <span className="badge badge-TKP">TKP: {item.scores.TKP}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+
+      <footer className="footer">
+        <div className="container">
+          SiapCPNS — Bank Soal & Simulasi CAT SKD CPNS (TWK, TIU, TKP)
+        </div>
+      </footer>
+    </div>
+  );
+}
