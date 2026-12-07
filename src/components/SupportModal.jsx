@@ -14,6 +14,8 @@ export default function SupportModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
+  const qrSrc = `${import.meta.env.BASE_URL}${SUPPORT_CONFIG.saweriaQrPath}`;
+
   return (
     <div
       onClick={onClose}
@@ -90,12 +92,39 @@ export default function SupportModal({ isOpen, onClose }) {
           style={{
             width: '100%',
             background: '#d97706',
+            marginBottom: 16,
           }}
         >
           <Coffee size={17} />
           Dukung via Saweria (saweria.co/SIAPCPNS)
           <ExternalLink size={15} />
         </a>
+
+        <div
+          style={{
+            background: 'var(--bg)',
+            border: '1px solid var(--border)',
+            borderRadius: 12,
+            padding: 16,
+            textAlign: 'center',
+          }}
+        >
+          <div style={{ fontWeight: 700, fontSize: '0.88rem', marginBottom: 10, color: 'var(--text)' }}>
+            Scan QR Saweria SIAPCPNS
+          </div>
+          <img
+            src={qrSrc}
+            alt="QR Code Saweria SIAPCPNS"
+            style={{
+              maxWidth: 220,
+              width: '100%',
+              borderRadius: 10,
+              border: '1px solid var(--border)',
+              background: 'white',
+              padding: 8,
+            }}
+          />
+        </div>
       </div>
     </div>
   );
