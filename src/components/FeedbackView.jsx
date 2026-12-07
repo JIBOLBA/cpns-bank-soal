@@ -59,7 +59,7 @@ export default function FeedbackView({ feedbacks, onAddFeedback, onClearFeedback
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
           <span className="badge badge-TWK">KOTAK SARAN & REVIU</span>
           {avgRating && (
-            <span className="badge badge-neutral" style={{ background: '#fef3c7', color: '#92400e' }}>
+            <span className="badge badge-neutral" style={{ background: 'var(--warning-soft)', color: 'var(--warning)' }}>
               ★ {avgRating} / 5 ({feedbacks.length} ulasan tersimpan)
             </span>
           )}

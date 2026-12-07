@@ -70,11 +70,11 @@ export default function TimelineView({ onGoToCat }) {
           className="card"
           style={{
             marginBottom: 18,
-            background: '#fffbeb',
-            borderColor: '#fde68a',
+            background: 'var(--warning-soft)',
+            borderColor: 'var(--warning)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800, color: '#92400e', marginBottom: 6 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800, color: 'var(--warning)', marginBottom: 6 }}>
             <Sparkles size={17} />
             Tahapan Sedang Berlangsung Saat Ini
           </div>
@@ -85,15 +85,16 @@ export default function TimelineView({ onGoToCat }) {
                 <div
                   key={st.id}
                   style={{
-                    background: 'white',
-                    border: '1px solid #fcd34d',
+                    background: 'var(--surface)',
+                    color: 'var(--text)',
+                    border: '1px solid var(--warning)',
                     borderRadius: 10,
                     padding: '8px 12px',
                     fontSize: '0.88rem',
                   }}
                 >
                   <strong>{st.title}</strong> • {st.displayDate}{' '}
-                  <span style={{ color: '#b45309', fontWeight: 700 }}>({status.label})</span>
+                  <span style={{ color: 'var(--warning)', fontWeight: 700 }}>({status.label})</span>
                 </div>
               );
             })}
@@ -134,8 +135,8 @@ export default function TimelineView({ onGoToCat }) {
                 alignItems: 'center',
                 flexWrap: 'wrap',
                 gap: 14,
-                borderColor: isActive ? '#f59e0b' : item.highlightSkd ? '#93c5fd' : 'var(--border)',
-                background: isActive ? '#fffdf5' : item.highlightSkd ? '#f8fbff' : 'var(--surface)',
+                borderColor: isActive ? 'var(--warning)' : item.highlightSkd ? 'var(--accent)' : 'var(--border)',
+                background: isActive ? 'var(--warning-soft)' : item.highlightSkd ? 'var(--primary-soft)' : 'var(--surface)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, flex: 1, minWidth: 250 }}>
@@ -146,11 +147,11 @@ export default function TimelineView({ onGoToCat }) {
                     height: 34,
                     borderRadius: 10,
                     background: isActive
-                      ? '#fef3c7'
+                      ? 'var(--warning-soft)'
                       : isDone
-                      ? '#ecfdf5'
+                      ? 'var(--success-soft)'
                       : 'var(--surface-muted)',
-                    color: isActive ? '#b45309' : isDone ? '#047857' : 'var(--text-muted)',
+                    color: isActive ? 'var(--warning)' : isDone ? 'var(--success)' : 'var(--text-muted)',
                     fontWeight: 800,
                     fontSize: '0.9rem',
                     display: 'flex',
@@ -187,7 +188,7 @@ export default function TimelineView({ onGoToCat }) {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 4,
-                      color: isActive ? '#b45309' : isDone ? '#059669' : 'var(--text-light)',
+                      color: isActive ? 'var(--warning)' : isDone ? 'var(--success)' : 'var(--text-light)',
                     }}
                   >
                     {isDone ? <CheckCircle2 size={13} /> : <Clock size={13} />}

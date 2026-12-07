@@ -333,7 +333,7 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
                     width: '100%',
                     borderColor: isSelected ? 'var(--accent)' : 'var(--border)',
                     boxShadow: isSelected ? '0 0 0 2px rgba(37, 99, 235, 0.18)' : 'var(--shadow-sm)',
-                    background: isSelected ? '#f8fbff' : 'var(--surface)',
+                    background: isSelected ? 'var(--primary-soft)' : 'var(--surface)',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 6 }}>

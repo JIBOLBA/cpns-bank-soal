@@ -385,7 +385,7 @@ export default function App() {
                         (t) => getStageStatus(t.startDate, t.endDate).code === 'active'
                       );
                       return active ? (
-                        <span className="badge badge-neutral" style={{ background: '#fef3c7', color: '#92400e' }}>
+                        <span className="badge badge-neutral" style={{ background: 'var(--warning-soft)', color: 'var(--warning)' }}>
                           Aktif: {active.title} ({active.displayDate})
                         </span>
                       ) : null;
@@ -431,8 +431,8 @@ export default function App() {
                       width: 40,
                       height: 40,
                       borderRadius: 12,
-                      background: '#fef2f2',
-                      color: '#dc2626',
+                      background: 'var(--danger-soft)',
+                      color: 'var(--danger)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -453,7 +453,7 @@ export default function App() {
                 <button
                   type="button"
                   className="btn btn-outline btn-sm"
-                  style={{ borderColor: '#fca5a5', color: '#b91c1c' }}
+                  style={{ borderColor: 'var(--danger)', color: 'var(--danger)' }}
                   onClick={() => setSupportOpen(true)}
                 >
                   <QrCode size={15} />

@@ -184,19 +184,19 @@ export default function CatSimulationView({ onSaveResult }) {
 
           <div className="grid-3" style={{ marginBottom: 22 }}>
             <div style={{ background: 'var(--bg)', padding: 14, borderRadius: 12, border: '1px solid var(--border)' }}>
-              <div style={{ fontWeight: 700, color: '#1d4ed8', marginBottom: 2 }}>TWK ({countByCat.TWK} Soal)</div>
+              <div style={{ fontWeight: 700, color: 'var(--primary)', marginBottom: 2 }}>TWK ({countByCat.TWK} Soal)</div>
               <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
                 Benar +5, Salah 0. Target ambang batas: {pgByCat.TWK} / {countByCat.TWK * 5} (resmi 65/150).
               </div>
             </div>
             <div style={{ background: 'var(--bg)', padding: 14, borderRadius: 12, border: '1px solid var(--border)' }}>
-              <div style={{ fontWeight: 700, color: '#6d28d9', marginBottom: 2 }}>TIU ({countByCat.TIU} Soal)</div>
+              <div style={{ fontWeight: 700, color: '#a78bfa', marginBottom: 2 }}>TIU ({countByCat.TIU} Soal)</div>
               <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
                 Benar +5, Salah 0. Target ambang batas: {pgByCat.TIU} / {countByCat.TIU * 5} (resmi 80/175).
               </div>
             </div>
             <div style={{ background: 'var(--bg)', padding: 14, borderRadius: 12, border: '1px solid var(--border)' }}>
-              <div style={{ fontWeight: 700, color: '#047857', marginBottom: 2 }}>TKP ({countByCat.TKP} Soal)</div>
+              <div style={{ fontWeight: 700, color: 'var(--success)', marginBottom: 2 }}>TKP ({countByCat.TKP} Soal)</div>
               <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
                 Skala 1–5 tiap opsi. Target ambang batas: {pgByCat.TKP} / {countByCat.TKP * 5} (resmi 166/225).
               </div>
@@ -279,13 +279,13 @@ export default function CatSimulationView({ onSaveResult }) {
                   style={{
                     padding: 16,
                     borderRadius: 12,
-                    border: `1.5px solid ${passed ? '#a7f3d0' : '#fecaca'}`,
-                    background: passed ? '#ecfdf5' : '#fef2f2',
+                    border: `1.5px solid ${passed ? 'var(--success)' : 'var(--danger)'}`,
+                    background: passed ? 'var(--success-soft)' : 'var(--danger-soft)',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                     <span className={`badge badge-${cat}`}>{cat}</span>
-                    <span style={{ fontSize: '0.78rem', fontWeight: 700, color: passed ? '#047857' : '#b91c1c' }}>
+                    <span style={{ fontSize: '0.78rem', fontWeight: 700, color: passed ? 'var(--success)' : 'var(--danger)' }}>
                       {passed ? 'MEMENUHI PG' : 'DI BAWAH PG'}
                     </span>
                   </div>
@@ -366,7 +366,7 @@ export default function CatSimulationView({ onSaveResult }) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <ShieldCheck size={20} color="#1e3a8a" />
+          <ShieldCheck size={20} color="var(--primary)" />
           <div>
             <div style={{ fontWeight: 800, fontSize: '0.98rem' }}>Simulasi CAT SKD CPNS</div>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-light)' }}>

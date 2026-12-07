@@ -72,9 +72,20 @@
   color: #c4b5fd;
 }
 
-[data-theme='dark'] .badge-TKP {
-  background: rgba(5, 150, 105, 0.22);
-  color: #6ee7b7;
+[data-theme='dark'] .btn-warning {
+  background: var(--warning-soft);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+[data-theme='dark'] .num-btn.current {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+[data-theme='dark'] .badge-neutral {
+  background: var(--surface-muted);
+  color: var(--text-muted);
 }
 
 * {
@@ -93,6 +104,7 @@ body {
 
 button {
   font-family: inherit;
+  color: inherit;
   cursor: pointer;
 }
 
@@ -313,6 +325,7 @@ select {
 
 .card {
   background: var(--surface);
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px;
@@ -435,6 +448,7 @@ select {
   border-radius: 12px;
   border: 1.5px solid var(--border);
   background: var(--surface);
+  color: var(--text);
   text-align: left;
   transition: all 0.14s ease;
   width: 100%;
