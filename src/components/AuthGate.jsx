@@ -137,6 +137,12 @@ export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
     }
   };
 
+  const bgUrl = `${import.meta.env.BASE_URL}login-bg.jpg`;
+  const overlay =
+    theme === 'dark'
+      ? 'linear-gradient(rgba(11, 17, 32, 0.78), rgba(11, 17, 32, 0.85))'
+      : 'linear-gradient(rgba(15, 23, 42, 0.48), rgba(15, 23, 42, 0.62))';
+
   return (
     <div
       style={{
@@ -146,7 +152,11 @@ export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
         justifyContent: 'center',
         alignItems: 'center',
         padding: '24px 16px',
-        background: 'var(--bg)',
+        backgroundColor: 'var(--bg)',
+        backgroundImage: `${overlay}, url("${bgUrl}")`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
       }}
     >
       <div style={{ position: 'fixed', top: 16, right: 16 }}>
