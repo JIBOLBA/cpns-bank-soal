@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Coffee, ExternalLink, Heart, X } from 'lucide-react';
+import { Download, Heart, QrCode, X } from 'lucide-react';
 import { SUPPORT_CONFIG } from '../data/supportConfig';
 
 export default function SupportModal({ isOpen, onClose }) {
@@ -14,7 +14,7 @@ export default function SupportModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
-  const qrSrc = `${import.meta.env.BASE_URL}${SUPPORT_CONFIG.saweriaQrPath}`;
+  const qrisSrc = `${import.meta.env.BASE_URL}${SUPPORT_CONFIG.qrisImagePath}`;
 
   return (
     <div
@@ -36,7 +36,7 @@ export default function SupportModal({ isOpen, onClose }) {
         aria-modal="true"
         aria-labelledby="support-modal-title"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: 460, width: '100%', padding: 24, position: 'relative' }}
+        style={{ maxWidth: 440, width: '100%', padding: 24, position: 'relative', maxHeight: '92vh', overflowY: 'auto' }}
       >
         <button
           type="button"
@@ -80,25 +80,9 @@ export default function SupportModal({ isOpen, onClose }) {
           </h3>
         </div>
 
-        <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: 18 }}>
+        <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: 16 }}>
           {SUPPORT_CONFIG.description}
         </p>
-
-        <a
-          href={SUPPORT_CONFIG.saweriaUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="btn btn-primary"
-          style={{
-            width: '100%',
-            background: '#d97706',
-            marginBottom: 16,
-          }}
-        >
-          <Coffee size={17} />
-          Dukung via Saweria (saweria.co/SIAPCPNS)
-          <ExternalLink size={15} />
-        </a>
 
         <div
           style={{
@@ -109,21 +93,44 @@ export default function SupportModal({ isOpen, onClose }) {
             textAlign: 'center',
           }}
         >
-          <div style={{ fontWeight: 700, fontSize: '0.88rem', marginBottom: 10, color: 'var(--text)' }}>
-            Scan QR Saweria SIAPCPNS
-          </div>
-          <img
-            src={qrSrc}
-            alt="QR Code Saweria SIAPCPNS"
+          <div
             style={{
-              maxWidth: 220,
-              width: '100%',
-              borderRadius: 10,
-              border: '1px solid var(--border)',
-              background: 'white',
-              padding: 8,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontWeight: 700,
+              fontSize: '0.88rem',
+              marginBottom: 10,
+              color: 'var(--primary)',
             }}
-          />
+          >
+            <QrCode size={16} />
+            {SUPPORT_CONFIG.qrisMerchantName}
+          </div>
+
+          <div>
+            <img
+              src={qrisSrc}
+              alt="QRIS JIBOLBA DEV - BOOK & STATIONERY"
+              style={{
+                maxWidth: 280,
+                width: '100%',
+                borderRadius: 10,
+                border: '1px solid var(--border)',
+                background: 'white',
+              }}
+            />
+          </div>
+
+          <a
+            href={qrisSrc}
+            download="QRIS-SiapCPNS.jpg"
+            className="btn btn-outline btn-sm"
+            style={{ marginTop: 12 }}
+          >
+            <Download size={14} />
+            Unduh Gambar QRIS
+          </a>
         </div>
       </div>
     </div>

@@ -11,6 +11,7 @@ import {
   History,
   Home,
   Layers,
+  QrCode,
   ShieldCheck,
   Trash2,
 } from 'lucide-react';
@@ -320,7 +321,7 @@ export default function App() {
                       100% Gratis untuk Pejuang CASN
                     </h3>
                     <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
-                      Terbantu dengan SiapCPNS? Anda bisa mendukung pengembangan & pembaruan soal melalui Saweria.
+                      Terbantu dengan SiapCPNS? Anda bisa mendukung pengembangan & pembaruan soal melalui QRIS.
                     </p>
                   </div>
                 </div>
@@ -330,8 +331,8 @@ export default function App() {
                   style={{ borderColor: '#fca5a5', color: '#b91c1c' }}
                   onClick={() => setSupportOpen(true)}
                 >
-                  <Heart size={15} fill="#dc2626" color="#dc2626" />
-                  Dukung via Saweria
+                  <QrCode size={15} />
+                  Dukung via QRIS
                 </button>
               </div>
             </section>
@@ -442,7 +443,7 @@ export default function App() {
             }}
           >
             <Heart size={14} fill="#dc2626" />
-            Dukung via Saweria
+            Dukung via QRIS
           </button>
         </div>
       </footer>
