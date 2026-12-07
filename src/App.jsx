@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Award,
   BookOpen,
+  Calendar,
   CheckCircle2,
   ClipboardCheck,
   GraduationCap,
@@ -12,9 +13,11 @@ import {
   Trash2,
 } from 'lucide-react';
 import { CATEGORIES, QUESTIONS } from './data/questions';
+import { TIMELINE_2026, getStageStatus } from './data/timeline2026';
 import BankSoalView from './components/BankSoalView';
 import PracticeView from './components/PracticeView';
 import CatSimulationView from './components/CatSimulationView';
+import TimelineView from './components/TimelineView';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -63,6 +66,7 @@ export default function App() {
     { id: 'bank', label: 'Bank Soal', icon: BookOpen },
     { id: 'practice', label: 'Mode Latihan', icon: Layers },
     { id: 'cat', label: 'Simulasi CAT', icon: ClipboardCheck },
+    { id: 'timeline', label: 'Jadwal 2026', icon: Calendar },
     { id: 'history', label: 'Riwayat Skor', icon: History },
   ];
 
@@ -190,6 +194,48 @@ export default function App() {
                 </div>
               </div>
             </section>
+
+            <section style={{ marginTop: 22 }}>
+              <div
+                className="card"
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: 16,
+                  background: '#f8fbff',
+                  borderColor: '#bfdbfe',
+                }}
+              >
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                    <span className="badge badge-TWK">TIMELINE SSCASN 2026</span>
+                    {(() => {
+                      const active = TIMELINE_2026.find(
+                        (t) => getStageStatus(t.startDate, t.endDate).code === 'active'
+                      );
+                      return active ? (
+                        <span className="badge badge-neutral" style={{ background: '#fef3c7', color: '#92400e' }}>
+                          Aktif: {active.title} ({active.displayDate})
+                        </span>
+                      ) : null;
+                    })()}
+                  </div>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: 700, marginBottom: 4 }}>
+                    Jadwal Pengadaan Seleksi CASN Nasional 2026
+                  </h3>
+                  <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                    Pendaftaran: <strong>27 Nov – 21 Des 2026</strong> • Pelaksanaan SKD/Selkom:{' '}
+                    <strong>2 – 21 Feb 2027</strong> • Pengisian DRH: <strong>3 – 17 Mei 2027</strong>.
+                  </p>
+                </div>
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => setActiveTab('timeline')}>
+                  <Calendar size={16} />
+                  Lihat 15 Tahapan Lengkap
+                </button>
+              </div>
+            </section>
           </>
         )}
 
@@ -200,6 +246,8 @@ export default function App() {
         {activeTab === 'practice' && <PracticeView />}
 
         {activeTab === 'cat' && <CatSimulationView onSaveResult={handleSaveResult} />}
+
+        {activeTab === 'timeline' && <TimelineView onGoToCat={() => setActiveTab('cat')} />}
 
         {activeTab === 'history' && (
           <div style={{ marginTop: 24 }}>
