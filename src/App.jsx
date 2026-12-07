@@ -31,6 +31,17 @@ import SupportModal from './components/SupportModal';
 import FeedbackView from './components/FeedbackView';
 import AuthGate from './components/AuthGate';
 import AdminView from './components/AdminView';
+import { isSupabaseConfigured, supabase } from './lib/supabase';
+import {
+  addFeedbackEntry,
+  clearUserCatResults,
+  deleteFeedbackEntry,
+  loadFeedbacksList,
+  loadUserData,
+  saveUserCatResult,
+  toggleUserBookmark,
+  toggleUserFormasi,
+} from './lib/userStorage';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -63,57 +74,74 @@ export default function App() {
       // Abaikan
     }
   }, [theme]);
-  const [bookmarks, setBookmarks] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('cpns_bookmarks') || '[]');
-    } catch {
-      return [];
-    }
-  });
-  const [history, setHistory] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('cpns_cat_history') || '[]');
-    } catch {
-      return [];
-    }
-  });
-  const [savedFormasi, setSavedFormasi] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('cpns_saved_formasi') || '[]');
-    } catch {
-      return [];
-    }
-  });
-  const [feedbacks, setFeedbacks] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('cpns_feedbacks') || '[]');
-    } catch {
-      return [];
-    }
-  });
+  const [bookmarks, setBookmarks] = useState([]);
+  const [history, setHistory] = useState([]);
+  const [savedFormasi, setSavedFormasi] = useState([]);
+  const [feedbacks, setFeedbacks] = useState([]);
 
+  // Pulihkan sesi Supabase saat halaman dimuat
   useEffect(() => {
-    try {
-      localStorage.setItem('cpns_feedbacks', JSON.stringify(feedbacks));
-    } catch {
-      // Abaikan jika penyimpanan penuh / mode privat
+    if (!isSupabaseConfigured || !supabase) return;
+    let active = true;
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (!active) return;
+      const authUser = data?.session?.user;
+      if (authUser) {
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('name, email, target_instansi, role')
+          .eq('id', authUser.id)
+          .maybeSingle();
+        if (!active) return;
+        setCurrentUser({
+          id: authUser.id,
+          name: profile?.name || authUser.user_metadata?.name || 'Pejuang CASN',
+          email: profile?.email || authUser.email,
+          role: profile?.role || 'user',
+          targetInstansi: profile?.target_instansi || authUser.user_metadata?.target_instansi || '',
+        });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Muat data belajar terpisah per akun
+  useEffect(() => {
+    let active = true;
+    if (!currentUser?.id) {
+      setBookmarks([]);
+      setHistory([]);
+      setSavedFormasi([]);
+      return;
     }
-  }, [feedbacks]);
+    loadUserData(currentUser.id).then((data) => {
+      if (!active) return;
+      setBookmarks(data.bookmarks);
+      setHistory(data.history);
+      setSavedFormasi(data.savedFormasi);
+    });
+    loadFeedbacksList().then((list) => {
+      if (active) setFeedbacks(list);
+    });
+    return () => {
+      active = false;
+    };
+  }, [currentUser?.id]);
 
   const handleAddFeedback = (entry) => {
-    setFeedbacks((prev) => [entry, ...prev].slice(0, 50));
+    const next = [entry, ...feedbacks].slice(0, 50);
+    setFeedbacks(next);
+    addFeedbackEntry(currentUser?.id, entry, next);
   };
 
-  useEffect(() => {
-    try {
-      localStorage.setItem('cpns_saved_formasi', JSON.stringify(savedFormasi));
-    } catch {
-      // Abaikan jika penyimpanan penuh / mode privat
-    }
-  }, [savedFormasi]);
-
   const toggleSaveFormasi = (id) => {
-    setSavedFormasi((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+    const next = savedFormasi.includes(id)
+      ? savedFormasi.filter((item) => item !== id)
+      : [...savedFormasi, id];
+    setSavedFormasi(next);
+    toggleUserFormasi(currentUser?.id, id, next);
   };
 
   useEffect(() => {
@@ -125,42 +153,38 @@ export default function App() {
     }
   }, [activeTab]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem('cpns_bookmarks', JSON.stringify(bookmarks));
-    } catch {
-      // Abaikan jika penyimpanan penuh / mode privat
-    }
-  }, [bookmarks]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('cpns_cat_history', JSON.stringify(history));
-    } catch {
-      // Abaikan jika penyimpanan penuh / mode privat
-    }
-  }, [history]);
-
   const toggleBookmark = (id) => {
-    setBookmarks((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+    const next = bookmarks.includes(id)
+      ? bookmarks.filter((item) => item !== id)
+      : [...bookmarks, id];
+    setBookmarks(next);
+    toggleUserBookmark(currentUser?.id, id, next);
   };
 
   const handleSaveResult = (result) => {
     const uid = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
-    setHistory((prev) => [{ ...result, id: uid }, ...prev].slice(0, 20));
+    const item = { ...result, id: uid };
+    const next = [item, ...history].slice(0, 30);
+    setHistory(next);
+    saveUserCatResult(currentUser?.id, item, next);
   };
 
   const handleLogin = (user) => {
     setCurrentUser(user);
     setActiveTab('home');
-    try {
-      localStorage.setItem('cpns_current_user', JSON.stringify(user));
-    } catch {
-      // Abaikan
+    if (!isSupabaseConfigured) {
+      try {
+        localStorage.setItem('cpns_current_user', JSON.stringify(user));
+      } catch {
+        // Abaikan
+      }
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    if (isSupabaseConfigured && supabase) {
+      await supabase.auth.signOut();
+    }
     setCurrentUser(null);
     setActiveTab('home');
     try {
@@ -494,7 +518,11 @@ export default function App() {
           <AdminView
             currentUser={currentUser}
             feedbacks={feedbacks}
-            onDeleteFeedback={(id) => setFeedbacks((prev) => prev.filter((f) => f.id !== id))}
+            onDeleteFeedback={(id) => {
+              const next = feedbacks.filter((f) => f.id !== id);
+              setFeedbacks(next);
+              deleteFeedbackEntry(id, next);
+            }}
           />
         )}
 
@@ -510,7 +538,14 @@ export default function App() {
                 </p>
               </div>
               {history.length > 0 && (
-                <button type="button" className="btn btn-outline btn-sm" onClick={() => setHistory([])}>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => {
+                    setHistory([]);
+                    clearUserCatResults(currentUser?.id);
+                  }}
+                >
                   <Trash2 size={15} />
                   Hapus Riwayat
                 </button>

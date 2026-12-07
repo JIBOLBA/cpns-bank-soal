@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BookOpen,
   Download,
@@ -10,15 +10,62 @@ import {
   Users,
 } from 'lucide-react';
 import { QUESTIONS } from '../data/questions';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 export default function AdminView({ currentUser, feedbacks, onDeleteFeedback }) {
-  const [users, setUsers] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('cpns_users') || '[]');
-    } catch {
-      return [];
+  const [users, setUsers] = useState([]);
+  const [catCountByUser, setCatCountByUser] = useState({});
+
+  useEffect(() => {
+    let active = true;
+    if (isSupabaseConfigured && supabase) {
+      Promise.all([
+        supabase.from('profiles').select('*').order('created_at', { ascending: false }),
+        supabase.from('cat_results').select('user_id, total'),
+      ]).then(([profRes, catRes]) => {
+        if (!active) return;
+        setUsers(
+          (profRes.data || []).map((p) => ({
+            id: p.id,
+            name: p.name,
+            email: p.email,
+            targetInstansi: p.target_instansi,
+            role: p.role,
+          }))
+        );
+        const counts = {};
+        (catRes.data || []).forEach((r) => {
+          if (!counts[r.user_id]) counts[r.user_id] = { count: 0, best: 0 };
+          counts[r.user_id].count += 1;
+          if (r.total > counts[r.user_id].best) counts[r.user_id].best = r.total;
+        });
+        setCatCountByUser(counts);
+      });
+    } else {
+      try {
+        const localUsers = JSON.parse(localStorage.getItem('cpns_users') || '[]');
+        setUsers(localUsers);
+        const counts = {};
+        localUsers.forEach((u) => {
+          try {
+            const hist = JSON.parse(localStorage.getItem(`cpns_cat_history_${u.id}`) || '[]');
+            counts[u.id] = {
+              count: hist.length,
+              best: hist.reduce((m, x) => Math.max(m, x.total || 0), 0),
+            };
+          } catch {
+            counts[u.id] = { count: 0, best: 0 };
+          }
+        });
+        setCatCountByUser(counts);
+      } catch {
+        setUsers([]);
+      }
     }
-  });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const [customQuestions, setCustomQuestions] = useState(() => {
     try {
@@ -50,12 +97,17 @@ export default function AdminView({ currentUser, feedbacks, onDeleteFeedback }) 
     }
   };
 
-  const toggleRole = (userId) => {
-    const next = users.map((u) => {
-      if (u.id !== userId || u.email === currentUser.email) return u;
-      return { ...u, role: u.role === 'admin' ? 'user' : 'admin' };
-    });
-    saveUsersList(next);
+  const toggleRole = async (userId) => {
+    const target = users.find((u) => u.id === userId);
+    if (!target || target.email === currentUser.email) return;
+    const nextRole = target.role === 'admin' ? 'user' : 'admin';
+    const next = users.map((u) => (u.id === userId ? { ...u, role: nextRole } : u));
+    if (isSupabaseConfigured && supabase) {
+      await supabase.from('profiles').update({ role: nextRole }).eq('id', userId);
+      setUsers(next);
+    } else {
+      saveUsersList(next);
+    }
   };
 
   const deleteUser = (userId) => {
@@ -209,7 +261,9 @@ export default function AdminView({ currentUser, feedbacks, onDeleteFeedback }) 
                       </span>
                     </div>
                     <div style={{ fontSize: '0.8rem', color: 'var(--text-light)' }}>
-                      {u.email} {u.targetInstansi ? `• ${u.targetInstansi}` : ''}
+                      {u.email} {u.targetInstansi ? `• ${u.targetInstansi}` : ''} •{' '}
+                      <strong>{catCountByUser[u.id]?.count || 0}x tes</strong>
+                      {catCountByUser[u.id]?.best ? ` (Tertinggi: ${catCountByUser[u.id].best})` : ''}
                     </div>
                   </div>
 

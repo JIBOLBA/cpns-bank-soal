@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, GraduationCap, LogIn, Moon, ShieldCheck, Sun, UserPlus } from 'lucide-react';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 async function hashPassword(password) {
   if (typeof crypto !== 'undefined' && crypto.subtle) {
@@ -82,6 +83,37 @@ export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
 
     setSubmitting(true);
     try {
+      if (isSupabaseConfigured && supabase) {
+        const { data, error: authErr } = await supabase.auth.signInWithPassword({
+          email: normalizedEmail,
+          password,
+        });
+        if (authErr) {
+          setError(
+            authErr.message === 'Invalid login credentials'
+              ? 'Email atau kata sandi salah.'
+              : authErr.message
+          );
+          setSubmitting(false);
+          return;
+        }
+        const authUser = data.user;
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('name, email, target_instansi, role')
+          .eq('id', authUser.id)
+          .maybeSingle();
+
+        onAuthenticated({
+          id: authUser.id,
+          name: profile?.name || authUser.user_metadata?.name || 'Pejuang CASN',
+          email: profile?.email || authUser.email,
+          role: profile?.role || 'user',
+          targetInstansi: profile?.target_instansi || authUser.user_metadata?.target_instansi || '',
+        });
+        return;
+      }
+
       const users = await loadUsers();
       const user = users.find((u) => u.email === normalizedEmail);
       if (!user) {
@@ -136,6 +168,40 @@ export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
 
     setSubmitting(true);
     try {
+      if (isSupabaseConfigured && supabase) {
+        const { data, error: signUpErr } = await supabase.auth.signUp({
+          email: normalizedEmail,
+          password,
+          options: {
+            data: {
+              name: cleanName,
+              target_instansi: targetInstansi.trim(),
+            },
+          },
+        });
+        if (signUpErr) {
+          setError(signUpErr.message);
+          setSubmitting(false);
+          return;
+        }
+        if (data.user && !data.session) {
+          setError('Pendaftaran berhasil! Silakan cek inbox email Anda untuk verifikasi sebelum login.');
+          setMode('login');
+          setSubmitting(false);
+          return;
+        }
+        if (data.user) {
+          onAuthenticated({
+            id: data.user.id,
+            name: cleanName,
+            email: normalizedEmail,
+            role: 'user',
+            targetInstansi: targetInstansi.trim(),
+          });
+        }
+        return;
+      }
+
       const users = await loadUsers();
       if (users.some((u) => u.email === normalizedEmail)) {
         setError('Email sudah terdaftar. Silakan masuk menggunakan akun Anda.');
@@ -392,7 +458,11 @@ export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
           }}
         >
           <ShieldCheck size={14} color="var(--success)" style={{ flexShrink: 0 }} />
-          <span>Gratis 100%. Data akun & progres belajar tersimpan aman di perangkat Anda.</span>
+          <span>
+            {isSupabaseConfigured
+              ? 'Terhubung ke Cloud Database. Progres & skor tersimpan aman lintas perangkat.'
+              : 'Mode Lokal (Browser). Tambahkan Supabase URL & Key untuk sinkronisasi lintas perangkat.'}
+          </span>
         </div>
       </div>
     </div>
