@@ -11,6 +11,7 @@ import {
   History,
   Home,
   Layers,
+  LogOut,
   MessageSquare,
   Moon,
   QrCode,
@@ -27,10 +28,18 @@ import TimelineView from './components/TimelineView';
 import FormasiView from './components/FormasiView';
 import SupportModal from './components/SupportModal';
 import FeedbackView from './components/FeedbackView';
+import AuthGate from './components/AuthGate';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [supportOpen, setSupportOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('cpns_current_user') || 'null');
+    } catch {
+      return null;
+    }
+  });
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('cpns_theme');
@@ -139,6 +148,36 @@ export default function App() {
     setHistory((prev) => [{ ...result, id: uid }, ...prev].slice(0, 20));
   };
 
+  const handleLogin = (user) => {
+    setCurrentUser(user);
+    setActiveTab('home');
+    try {
+      localStorage.setItem('cpns_current_user', JSON.stringify(user));
+    } catch {
+      // Abaikan
+    }
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+    setActiveTab('home');
+    try {
+      localStorage.removeItem('cpns_current_user');
+    } catch {
+      // Abaikan
+    }
+  };
+
+  if (!currentUser) {
+    return (
+      <AuthGate
+        onAuthenticated={handleLogin}
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+      />
+    );
+  }
+
   const navItems = [
     { id: 'home', label: 'Beranda', icon: Home },
     { id: 'bank', label: 'Bank Soal', icon: BookOpen },
@@ -195,6 +234,16 @@ export default function App() {
               <Heart size={15} fill="currentColor" />
               <span>Dukung</span>
             </button>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={handleLogout}
+              title={`Keluar (${currentUser.email})`}
+              aria-label="Keluar dari akun"
+            >
+              <LogOut size={15} />
+              <span>Keluar</span>
+            </button>
           </nav>
         </div>
       </header>
@@ -205,7 +254,8 @@ export default function App() {
             <section className="hero">
               <div className="hero-badge">
                 <ShieldCheck size={15} />
-                Persiapan Seleksi Kompetensi Dasar (SKD) CPNS
+                Halo, {currentUser.name} • Persiapan SKD CPNS
+                {currentUser.targetInstansi ? ` (${currentUser.targetInstansi})` : ''}
               </div>
               <h1>Kuasai Bank Soal CPNS & Simulasi CAT BKN dalam Satu Platform</h1>
               <p>
