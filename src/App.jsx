@@ -7,9 +7,11 @@ import {
   CheckCircle2,
   ClipboardCheck,
   GraduationCap,
+  Heart,
   History,
   Home,
   Layers,
+  QrCode,
   ShieldCheck,
   Trash2,
 } from 'lucide-react';
@@ -20,9 +22,11 @@ import PracticeView from './components/PracticeView';
 import CatSimulationView from './components/CatSimulationView';
 import TimelineView from './components/TimelineView';
 import FormasiView from './components/FormasiView';
+import SupportModal from './components/SupportModal';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
+  const [supportOpen, setSupportOpen] = useState(false);
   const [bookmarks, setBookmarks] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('cpns_bookmarks') || '[]');
@@ -118,6 +122,15 @@ export default function App() {
                 </button>
               );
             })}
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{ background: '#fef2f2', color: '#dc2626', borderColor: '#fecaca' }}
+              onClick={() => setSupportOpen(true)}
+            >
+              <Heart size={15} fill="#dc2626" />
+              <span>Dukung</span>
+            </button>
           </nav>
         </div>
       </header>
@@ -264,6 +277,56 @@ export default function App() {
                 </div>
               </div>
             </section>
+
+            <section style={{ marginTop: 18 }}>
+              <div
+                className="card"
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: 14,
+                  background: '#fffafb',
+                  borderColor: '#fecdd3',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span
+                    style={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: 12,
+                      background: '#fef2f2',
+                      color: '#dc2626',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Heart size={20} fill="#dc2626" />
+                  </span>
+                  <div>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 2 }}>
+                      100% Gratis untuk Pejuang CASN
+                    </h3>
+                    <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                      Terbantu dengan SiapCPNS? Anda bisa mendukung pengembangan & pembaruan soal via Saweria atau QRIS.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  style={{ borderColor: '#fca5a5', color: '#b91c1c' }}
+                  onClick={() => setSupportOpen(true)}
+                >
+                  <QrCode size={15} />
+                  Dukung (Saweria / QRIS)
+                </button>
+              </div>
+            </section>
           </>
         )}
 
@@ -354,10 +417,29 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <div className="container">
-          SiapCPNS — Bank Soal & Simulasi CAT SKD CPNS (TWK, TIU, TKP)
+        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+          <span>SiapCPNS — Bank Soal & Simulasi CAT SKD CPNS (100% Gratis)</span>
+          <button
+            type="button"
+            onClick={() => setSupportOpen(true)}
+            style={{
+              background: 'none',
+              border: 'none',
+              color: '#dc2626',
+              fontWeight: 600,
+              fontSize: '0.85rem',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+            }}
+          >
+            <Heart size={14} fill="#dc2626" />
+            Dukung via Saweria & QRIS
+          </button>
         </div>
       </footer>
+
+      <SupportModal isOpen={supportOpen} onClose={() => setSupportOpen(false)} />
     </div>
   );
 }
