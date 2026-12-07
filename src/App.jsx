@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Award,
   BookOpen,
+  Briefcase,
   Calendar,
   CheckCircle2,
   ClipboardCheck,
@@ -18,6 +19,7 @@ import BankSoalView from './components/BankSoalView';
 import PracticeView from './components/PracticeView';
 import CatSimulationView from './components/CatSimulationView';
 import TimelineView from './components/TimelineView';
+import FormasiView from './components/FormasiView';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -35,6 +37,25 @@ export default function App() {
       return [];
     }
   });
+  const [savedFormasi, setSavedFormasi] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('cpns_saved_formasi') || '[]');
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('cpns_saved_formasi', JSON.stringify(savedFormasi));
+    } catch {
+      // Abaikan jika penyimpanan penuh / mode privat
+    }
+  }, [savedFormasi]);
+
+  const toggleSaveFormasi = (id) => {
+    setSavedFormasi((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+  };
 
   useEffect(() => {
     try {
@@ -66,6 +87,7 @@ export default function App() {
     { id: 'bank', label: 'Bank Soal', icon: BookOpen },
     { id: 'practice', label: 'Mode Latihan', icon: Layers },
     { id: 'cat', label: 'Simulasi CAT', icon: ClipboardCheck },
+    { id: 'formasi', label: 'Formasi', icon: Briefcase },
     { id: 'timeline', label: 'Jadwal 2026', icon: Calendar },
     { id: 'history', label: 'Riwayat Skor', icon: History },
   ];
@@ -230,10 +252,16 @@ export default function App() {
                     <strong>2 – 21 Feb 2027</strong> • Pengisian DRH: <strong>3 – 17 Mei 2027</strong>.
                   </p>
                 </div>
-                <button type="button" className="btn btn-primary btn-sm" onClick={() => setActiveTab('timeline')}>
-                  <Calendar size={16} />
-                  Lihat 15 Tahapan Lengkap
-                </button>
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                  <button type="button" className="btn btn-outline btn-sm" onClick={() => setActiveTab('formasi')}>
+                    <Briefcase size={16} />
+                    Cari Formasi 2026
+                  </button>
+                  <button type="button" className="btn btn-primary btn-sm" onClick={() => setActiveTab('timeline')}>
+                    <Calendar size={16} />
+                    Lihat 15 Tahapan Lengkap
+                  </button>
+                </div>
               </div>
             </section>
           </>
@@ -246,6 +274,14 @@ export default function App() {
         {activeTab === 'practice' && <PracticeView />}
 
         {activeTab === 'cat' && <CatSimulationView onSaveResult={handleSaveResult} />}
+
+        {activeTab === 'formasi' && (
+          <FormasiView
+            savedFormasi={savedFormasi}
+            toggleSaveFormasi={toggleSaveFormasi}
+            onGoToCat={() => setActiveTab('cat')}
+          />
+        )}
 
         {activeTab === 'timeline' && <TimelineView onGoToCat={() => setActiveTab('cat')} />}
 
