@@ -176,7 +176,7 @@ export default function AuthGate({ onAuthenticated, onClose, theme, onToggleThem
               autoComplete="email"
               className="input"
               required
-              placeholder="admin@siapcpns.id"
+              placeholder="Masukkan email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
