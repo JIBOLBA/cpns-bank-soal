@@ -54,7 +54,7 @@ function saveUsers(users) {
   localStorage.setItem('cpns_users', JSON.stringify(users));
 }
 
-export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
+export default function AuthGate({ onAuthenticated, onClose, theme, onToggleTheme }) {
   const [mode, setMode] = useState('login'); // 'login' | 'register'
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -257,7 +257,12 @@ export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
         backgroundRepeat: 'no-repeat',
       }}
     >
-      <div style={{ position: 'fixed', top: 16, right: 16 }}>
+      <div style={{ position: 'fixed', top: 16, right: 16, display: 'flex', gap: 8 }}>
+        {onClose && (
+          <button type="button" className="btn btn-outline btn-sm" onClick={onClose}>
+            Kembali ke Website
+          </button>
+        )}
         <button
           type="button"
           className="btn btn-outline btn-sm"

@@ -46,6 +46,7 @@ import {
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [supportOpen, setSupportOpen] = useState(false);
+  const [adminLoginOpen, setAdminLoginOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('cpns_current_user') || 'null');
@@ -107,16 +108,12 @@ export default function App() {
     };
   }, []);
 
-  // Muat data belajar terpisah per akun
+  // Muat data belajar (pengunjung langsung memakai kunci 'guest', atau userId jika login)
+  const storageUserId = currentUser?.id || 'guest';
+
   useEffect(() => {
     let active = true;
-    if (!currentUser?.id) {
-      setBookmarks([]);
-      setHistory([]);
-      setSavedFormasi([]);
-      return;
-    }
-    loadUserData(currentUser.id).then((data) => {
+    loadUserData(storageUserId).then((data) => {
       if (!active) return;
       setBookmarks(data.bookmarks);
       setHistory(data.history);
@@ -128,12 +125,12 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [currentUser?.id]);
+  }, [storageUserId]);
 
   const handleAddFeedback = (entry) => {
     const next = [entry, ...feedbacks].slice(0, 50);
     setFeedbacks(next);
-    addFeedbackEntry(currentUser?.id, entry, next);
+    addFeedbackEntry(storageUserId, entry, next);
   };
 
   const toggleSaveFormasi = (id) => {
@@ -141,7 +138,7 @@ export default function App() {
       ? savedFormasi.filter((item) => item !== id)
       : [...savedFormasi, id];
     setSavedFormasi(next);
-    toggleUserFormasi(currentUser?.id, id, next);
+    toggleUserFormasi(storageUserId, id, next);
   };
 
   useEffect(() => {
@@ -158,7 +155,7 @@ export default function App() {
       ? bookmarks.filter((item) => item !== id)
       : [...bookmarks, id];
     setBookmarks(next);
-    toggleUserBookmark(currentUser?.id, id, next);
+    toggleUserBookmark(storageUserId, id, next);
   };
 
   const handleSaveResult = (result) => {
@@ -166,12 +163,13 @@ export default function App() {
     const item = { ...result, id: uid };
     const next = [item, ...history].slice(0, 30);
     setHistory(next);
-    saveUserCatResult(currentUser?.id, item, next);
+    saveUserCatResult(storageUserId, item, next);
   };
 
   const handleLogin = (user) => {
     setCurrentUser(user);
-    setActiveTab('home');
+    setAdminLoginOpen(false);
+    setActiveTab(user.role === 'admin' ? 'admin' : 'home');
     if (!isSupabaseConfigured) {
       try {
         localStorage.setItem('cpns_current_user', JSON.stringify(user));
@@ -194,10 +192,11 @@ export default function App() {
     }
   };
 
-  if (!currentUser) {
+  if (adminLoginOpen) {
     return (
       <AuthGate
         onAuthenticated={handleLogin}
+        onClose={() => setAdminLoginOpen(false)}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
       />
@@ -213,7 +212,7 @@ export default function App() {
     { id: 'timeline', label: 'Jadwal 2026', icon: Calendar },
     { id: 'history', label: 'Riwayat Skor', icon: History },
     { id: 'feedback', label: 'Saran & Reviu', icon: MessageSquare },
-    ...(currentUser.role === 'admin' ? [{ id: 'admin', label: 'Admin', icon: Shield }] : []),
+    ...(currentUser?.role === 'admin' ? [{ id: 'admin', label: 'Admin', icon: Shield }] : []),
   ];
 
   const appBgUrl = `${import.meta.env.BASE_URL}app-bg.jpg`;
@@ -278,16 +277,18 @@ export default function App() {
               <Heart size={15} fill="currentColor" />
               <span>Dukung</span>
             </button>
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              onClick={handleLogout}
-              title={`Keluar (${currentUser.email})`}
-              aria-label="Keluar dari akun"
-            >
-              <LogOut size={15} />
-              <span>Keluar</span>
-            </button>
+            {currentUser && (
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={handleLogout}
+                title={`Keluar (${currentUser.email})`}
+                aria-label="Keluar dari akun"
+              >
+                <LogOut size={15} />
+                <span>Keluar</span>
+              </button>
+            )}
           </nav>
         </div>
       </header>
@@ -298,8 +299,9 @@ export default function App() {
             <section className="hero">
               <div className="hero-badge">
                 <ShieldCheck size={15} />
-                Halo, {currentUser.name} • Persiapan SKD CPNS
-                {currentUser.targetInstansi ? ` (${currentUser.targetInstansi})` : ''}
+                {currentUser
+                  ? `Halo, ${currentUser.name} • Persiapan SKD CPNS`
+                  : 'Persiapan Seleksi Kompetensi Dasar (SKD) CPNS'}
               </div>
               <h1>Kuasai Bank Soal CPNS & Simulasi CAT BKN dalam Satu Platform</h1>
               <p>
@@ -514,7 +516,7 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'admin' && currentUser.role === 'admin' && (
+        {activeTab === 'admin' && currentUser?.role === 'admin' && (
           <AdminView
             currentUser={currentUser}
             feedbacks={feedbacks}
@@ -543,7 +545,7 @@ export default function App() {
                   className="btn btn-outline btn-sm"
                   onClick={() => {
                     setHistory([]);
-                    clearUserCatResults(currentUser?.id);
+                    clearUserCatResults(storageUserId);
                   }}
                 >
                   <Trash2 size={15} />
@@ -639,6 +641,25 @@ export default function App() {
               <Heart size={14} fill="#dc2626" />
               Dukung via QRIS
             </button>
+            {!currentUser && (
+              <button
+                type="button"
+                onClick={() => setAdminLoginOpen(true)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--text-light)',
+                  fontWeight: 600,
+                  fontSize: '0.82rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 4,
+                }}
+              >
+                <Shield size={13} />
+                Login Admin
+              </button>
+            )}
           </div>
         </div>
       </footer>
