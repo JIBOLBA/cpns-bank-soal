@@ -41,7 +41,7 @@ export default function FormasiView({ savedFormasi, toggleSaveFormasi, onGoToCat
   useEffect(() => {
     let active = true;
     setLoading(true);
-    fetch('/data/formasi2026.json')
+    fetch(`${import.meta.env.BASE_URL}data/formasi2026.json`)
       .then((res) => {
         if (!res.ok) throw new Error(`Gagal memuat data formasi (HTTP ${res.status})`);
         return res.json();
