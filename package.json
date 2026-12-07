@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "generate": "node scripts/generateQuestions.mjs"
+    "generate": "node scripts/generateQuestions.mjs",
+    "sync-formasi": "node scripts/syncFormasi.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
