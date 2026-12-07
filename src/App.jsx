@@ -192,8 +192,25 @@ export default function App() {
     ...(currentUser.role === 'admin' ? [{ id: 'admin', label: 'Admin', icon: Shield }] : []),
   ];
 
+  const appBgUrl = `${import.meta.env.BASE_URL}app-bg.jpg`;
+  const appBgOverlay =
+    theme === 'dark'
+      ? 'linear-gradient(rgba(11, 17, 32, 0.88), rgba(11, 17, 32, 0.92))'
+      : 'linear-gradient(rgba(248, 250, 252, 0.84), rgba(248, 250, 252, 0.90))';
+
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        backgroundColor: 'var(--bg)',
+        backgroundImage: `${appBgOverlay}, url("${appBgUrl}")`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundAttachment: 'fixed',
+      }}
+    >
       <header className="navbar">
         <div className="container navbar-inner">
           <button type="button" className="brand" onClick={() => setActiveTab('home')}>
