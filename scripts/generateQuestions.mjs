@@ -3,12 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const basePath = path.resolve(__dirname, '../src/data/baseQuestions.json');
 const outPath = path.resolve(__dirname, '../src/data/questions.json');
-const existing = JSON.parse(fs.readFileSync(outPath, 'utf8'));
-const BASE_QUESTIONS = existing.filter((q) => {
-  const num = Number(q.id.split('-')[1]);
-  return num >= 1 && num <= 20;
-});
+const BASE_QUESTIONS = JSON.parse(fs.readFileSync(basePath, 'utf8'));
 
 // Deterministic PRNG (Mulberry32) so output is reproducible
 function createRng(seed = 20261207) {
@@ -157,7 +154,7 @@ function generateTWK(startNum, count) {
     ['kreativitas', 'kreatifitas'], ['kualitas', 'kwalitas'], ['kuantitas', 'kwantitas'], ['kuitansi', 'kwitansi'],
     ['legalisasi', 'legalisir'], ['manajemen', 'managemen'], ['metode', 'metoda'], ['miliar', 'milyar'],
     ['modern', 'moderen'], ['nasihat', 'nasehat'], ['objektif', 'obyektif'], ['otomatis', 'automatis'],
-    ['paham', 'faham'], ['paradox', 'paradoks'], ['praktik', 'praktek'], ['provinsi', 'propinsi'],
+    ['paham', 'faham'], ['paradoks', 'paradox'], ['praktik', 'praktek'], ['provinsi', 'propinsi'],
     ['risiko', 'resiko'], ['sekretaris', 'sekertaris'], ['sintesis', 'sintesa'], ['sistem', 'sistim'],
     ['standar', 'standart'], ['subjektif', 'subyektif'], ['teknik', 'tehnik'], ['terampil', 'trampil'],
     ['ubah', 'rubah'], ['utang', 'hutang'], ['zaman', 'jaman'], ['zona', 'sona'],
@@ -426,7 +423,7 @@ function generateTWK(startNum, count) {
     addQ(
       'UUD 1945',
       'Sulit',
-      `[Studi Kasus #${extraCounter}] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai "${f.topik}" merujuk pada...`,
+      `[Latihan Pasal #${extraCounter}] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai "${f.topik}" merujuk pada...`,
       `${f.pasal} UUD 1945 (${f.isi})`,
       shuffle(others).slice(0, 4).map((x) => `${x.pasal} UUD 1945 (${x.isi})`),
       `Pengaturan konstitusional mengenai ${f.topik} terdapat pada ${f.pasal} UUD 1945.`
@@ -486,17 +483,23 @@ function generateTIU(startNum, count) {
   for (let i = 0; i < 45; i++) {
     const startA = 3 + (i % 7);
     const multA = 2;
-    const startB = 10 + (i % 11) * 2;
+    let startB = 11 + (i % 11) * 2;
     const addB = 4 + (i % 6);
-    const seq = [
+    const makeSeq = (sb) => [
       startA,
-      startB,
+      sb,
       startA * multA,
-      startB + addB,
+      sb + addB,
       startA * multA * multA,
-      startB + 2 * addB,
+      sb + 2 * addB,
       startA * multA * multA * multA,
     ];
+    let seq = makeSeq(startB);
+    // Pastikan tidak ada dua suku berurutan yang bernilai sama (mis. [28, 28])
+    while (seq.some((v, k) => k > 0 && v === seq[k - 1])) {
+      startB += 3;
+      seq = makeSeq(startB);
+    }
     const nextVal = startB + 3 * addB;
     const { options, correctKey } = makeNumericOptions(nextVal);
     addQ(
@@ -592,8 +595,8 @@ function generateTIU(startNum, count) {
       'x > y',
       'x < y',
       'x = y',
-      'x + y = 0',
-      'Hubungan x dan y tidak dapat ditentukan',
+      'x = 2y',
+      '2x = y',
     ]);
     addQ(
       'Perbandingan Kuantitatif',
@@ -608,22 +611,29 @@ function generateTIU(startNum, count) {
   // E. Kecepatan, Jarak, dan Waktu (30 soal)
   for (let i = 0; i < 30; i++) {
     const v1 = 40 + (i % 5) * 10; // 40..80
-    const v2 = v1 + 15 + (i % 3) * 5; // lebih cepat
+    // Pilih selisih kecepatan yang membagi (v1 * headStartHours * 60) secara bulat
     const headStartHours = (i % 2 === 0) ? 1 : 0.5;
-    const catchUpHours = (v1 * headStartHours) / (v2 - v1);
-    const distance = v2 * catchUpHours;
+    let dv = 15 + (i % 3) * 5;
+    while (Math.abs((v1 * headStartHours * 60) / dv - Math.round((v1 * headStartHours * 60) / dv)) > 1e-6) {
+      dv += 5;
+    }
+    const v2 = v1 + dv;
+    const catchUpMinutes = Math.round((v1 * headStartHours * 60) / dv);
+    const catchUpHours = catchUpMinutes / 60;
+    const distance = (v2 * catchUpMinutes) / 60;
     const roundedCatchUp = Number(catchUpHours.toFixed(2));
     const startHour = 7 + (i % 3);
     const startBHour = startHour + (headStartHours === 1 ? 1 : 0);
     const startMin = headStartHours === 0.5 ? 30 : 0;
-    const totalMinutes = startBHour * 60 + startMin + Math.round(catchUpHours * 60);
+    const totalMinutes = startBHour * 60 + startMin + catchUpMinutes;
     const arriveH = Math.floor(totalMinutes / 60);
     const arriveM = totalMinutes % 60;
     const timeStr = `${String(arriveH).padStart(2, '0')}.${String(arriveM).padStart(2, '0')}`;
-    const distractors = [30, -30, 60, -60, 90].map((dm) => {
-      const tm = totalMinutes + dm;
-      return `${String(Math.floor(tm / 60)).padStart(2, '0')}.${String(tm % 60).padStart(2, '0')}`;
-    });
+    const distractors = [30, -30, 60, -60, 90, 120]
+      .map((dm) => totalMinutes + dm)
+      .filter((tm) => tm >= 0 && tm < 24 * 60 && tm !== totalMinutes)
+      .slice(0, 4)
+      .map((tm) => `${String(Math.floor(tm / 60)).padStart(2, '0')}.${String(tm % 60).padStart(2, '0')}`);
     const { options, correctKey } = makeMcqOptions(timeStr, distractors);
     addQ(
       'Kecepatan & Jarak',
@@ -631,7 +641,7 @@ function generateTIU(startNum, count) {
       `Kendaraan A berangkat pukul ${String(startHour).padStart(2, '0')}.00 dengan kecepatan ${v1} km/jam. Pukul ${String(startBHour).padStart(2, '0')}.${headStartHours === 0.5 ? '30' : '00'}, kendaraan B menyusul dari titik yang sama dengan kecepatan ${v2} km/jam. Pada pukul berapa kendaraan B menyusul kendaraan A?`,
       options,
       correctKey,
-      `Jarak duluan A = ${v1} × ${headStartHours} = ${v1 * headStartHours} km. Waktu susul = ${v1 * headStartHours} / (${v2} - ${v1}) = ${roundedCatchUp} jam (${Math.round(catchUpHours * 60)} menit) setelah B berangkat, yaitu pukul ${timeStr} (jarak ${distance.toFixed(1)} km).`
+      `Jarak duluan A = ${v1} × ${headStartHours} = ${v1 * headStartHours} km. Waktu susul = ${v1 * headStartHours} / (${v2} - ${v1}) = ${roundedCatchUp} jam (${catchUpMinutes} menit) setelah B berangkat, yaitu pukul ${timeStr} (jarak ${distance.toFixed(1)} km).`
     );
   }
 
@@ -953,9 +963,13 @@ for (const q of ALL_QUESTIONS) {
   if (!Array.isArray(q.options) || q.options.length !== 5) {
     throw new Error(`Invalid options count at ${q.id}`);
   }
+  const optTexts = new Set(q.options.map((o) => o.text.trim()));
+  if (optTexts.size !== 5) {
+    throw new Error(`Duplicate option text at ${q.id}`);
+  }
   if (q.category === 'TKP') {
-    const scores = Object.values(q.optionScores || {});
-    if (scores.length !== 5 || !scores.includes(5)) {
+    const scores = Object.values(q.optionScores || {}).sort((a, b) => a - b);
+    if (JSON.stringify(scores) !== JSON.stringify([1, 2, 3, 4, 5])) {
       throw new Error(`Invalid TKP scores at ${q.id}`);
     }
   } else {

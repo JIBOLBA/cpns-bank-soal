@@ -12,6 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { CATEGORIES, QUESTIONS } from '../data/questions';
+import { sampleByCategory } from '../utils/array';
 
 function formatTime(seconds) {
   const m = Math.floor(seconds / 60);
@@ -40,15 +41,6 @@ const EXAM_PACKAGES = {
   },
 };
 
-function sampleByCategory(cat, count) {
-  const pool = QUESTIONS.filter((q) => q.category === cat);
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  return pool.slice(0, Math.min(count, pool.length));
-}
-
 export default function CatSimulationView({ onSaveResult }) {
   const [stage, setStage] = useState('setup'); // 'setup' | 'running' | 'result'
   const [packageId, setPackageId] = useState('bkn');
@@ -60,6 +52,7 @@ export default function CatSimulationView({ onSaveResult }) {
   const [flagged, setFlagged] = useState({});
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const endTimeRef = useRef(null);
+  const finishedRef = useRef(false);
 
   useEffect(() => {
     if (stage !== 'running') return;
@@ -80,13 +73,23 @@ export default function CatSimulationView({ onSaveResult }) {
     }
   }, [stage, timeLeft]);
 
+  useEffect(() => {
+    if (!showConfirmModal) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setShowConfirmModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showConfirmModal]);
+
   const startExam = (mins) => {
     const pkg = EXAM_PACKAGES[packageId];
     const sampled = [
-      ...sampleByCategory('TWK', pkg.counts.TWK),
-      ...sampleByCategory('TIU', pkg.counts.TIU),
-      ...sampleByCategory('TKP', pkg.counts.TKP),
+      ...sampleByCategory(QUESTIONS, 'TWK', pkg.counts.TWK),
+      ...sampleByCategory(QUESTIONS, 'TIU', pkg.counts.TIU),
+      ...sampleByCategory(QUESTIONS, 'TKP', pkg.counts.TKP),
     ];
+    finishedRef.current = false;
     setExamQuestions(sampled);
     setDurationMinutes(mins);
     endTimeRef.current = Date.now() + mins * 60 * 1000;
@@ -133,6 +136,8 @@ export default function CatSimulationView({ onSaveResult }) {
   };
 
   const finishExam = () => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
     setShowConfirmModal(false);
     setStage('result');
     if (onSaveResult) {
@@ -373,6 +378,8 @@ export default function CatSimulationView({ onSaveResult }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div
             className="tabular-nums"
+            aria-live="polite"
+            aria-label={`Sisa waktu ${formatTime(timeLeft)}`}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -520,10 +527,10 @@ export default function CatSimulationView({ onSaveResult }) {
             zIndex: 100,
           }}
         >
-          <div className="card" style={{ maxWidth: 440, width: '100%', padding: 24 }}>
+          <div className="card" role="dialog" aria-modal="true" aria-labelledby="cat-confirm-title" style={{ maxWidth: 440, width: '100%', padding: 24 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
               <AlertCircle size={22} color="#d97706" />
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 800 }}>Selesaikan Simulasi CAT?</h3>
+              <h3 id="cat-confirm-title" style={{ fontSize: '1.15rem', fontWeight: 800 }}>Selesaikan Simulasi CAT?</h3>
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginBottom: 18 }}>
               Anda telah menjawab <strong>{answeredCount} dari {examQuestions.length} soal</strong>. Setelah dikumpulkan,

@@ -1,6 +1,8 @@
 # SiapCPNS — Bank Soal & Simulasi CAT SKD CPNS
 
-Aplikasi web berbasis React + Vite untuk persiapan Seleksi Kompetensi Dasar (SKD) CPNS yang mencakup **1.020 soal terkurasi** (340 TWK, 340 TIU, 340 TKP), mode latihan terarah, dan simulasi ujian CAT berwaktu.
+Aplikasi web berbasis React + Vite untuk persiapan Seleksi Kompetensi Dasar (SKD) CPNS yang mencakup **1.020 soal latihan** (60 soal kurasi manual di `src/data/baseQuestions.json` + 960 soal variasi terprogram di `scripts/generateQuestions.mjs`: total 340 TWK, 340 TIU, 340 TKP), mode latihan terarah, dan simulasi ujian CAT berwaktu.
+
+> **Catatan:** Ambang batas (TWK 65, TIU 80, TKP 166) mengacu pada standar SKD Permenpan-RB dan dapat berubah sesuai kebijakan periode/formasi terbaru. Pada paket simulasi di bawah 110 soal, ambang batas dihitung secara proporsional sebagai estimasi.
 
 ## Fitur Utama
 - **Bank Soal (1.020 Soal)**: Pencarian kata kunci, filter kategori (`TWK`, `TIU`, `TKP`), filter tingkat kesulitan, bookmark soal, paginasi (20 soal/halaman), serta kunci jawaban & pembahasan.

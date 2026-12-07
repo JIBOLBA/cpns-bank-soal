@@ -3666,7 +3666,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Penulisan yang benar adalah \"paradoks\" (bukan \"paradox\")"
+        "text": "Penulisan yang benar adalah \"paradox\" (bukan \"paradoks\")"
       },
       {
         "key": "B",
@@ -3957,7 +3957,7 @@
       },
       {
         "key": "D",
-        "text": "Penulisan yang benar adalah \"paradoks\" (bukan \"paradox\")"
+        "text": "Penulisan yang benar adalah \"paradox\" (bukan \"paradoks\")"
       },
       {
         "key": "E",
@@ -4166,7 +4166,7 @@
       },
       {
         "key": "B",
-        "text": "Penulisan yang benar adalah \"paradoks\" (bukan \"paradox\")"
+        "text": "Penulisan yang benar adalah \"paradox\" (bukan \"paradoks\")"
       },
       {
         "key": "C",
@@ -4348,7 +4348,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Penulisan yang benar adalah \"paradoks\" (bukan \"paradox\")"
+        "text": "Penulisan yang benar adalah \"paradox\" (bukan \"paradoks\")"
       },
       {
         "key": "B",
@@ -4724,7 +4724,7 @@
       },
       {
         "key": "B",
-        "text": "Penulisan yang benar adalah \"paradoks\" (bukan \"paradox\")"
+        "text": "Penulisan yang benar adalah \"paradox\" (bukan \"paradoks\")"
       },
       {
         "key": "C",
@@ -4809,7 +4809,7 @@
     "category": "TWK",
     "subtopic": "Bahasa Indonesia",
     "difficulty": "Sedang",
-    "question": "Manakah di antara kata berikut yang penulisannya BAKU sesuai Kamus Besar Bahasa Indonesia (KBBI) dan EYD V (terkait kata \"paradox/paradoks\")?",
+    "question": "Manakah di antara kata berikut yang penulisannya BAKU sesuai Kamus Besar Bahasa Indonesia (KBBI) dan EYD V (terkait kata \"paradoks/paradox\")?",
     "options": [
       {
         "key": "A",
@@ -4825,7 +4825,7 @@
       },
       {
         "key": "D",
-        "text": "Penulisan yang benar adalah \"paradox\" (bukan \"paradoks\")"
+        "text": "Penulisan yang benar adalah \"paradoks\" (bukan \"paradox\")"
       },
       {
         "key": "E",
@@ -4833,7 +4833,7 @@
       }
     ],
     "correctKey": "D",
-    "explanation": "Sesuai kaidah KBBI dan EYD V, bentuk baku adalah \"paradox\", sedangkan \"paradoks\" merupakan bentuk tidak baku."
+    "explanation": "Sesuai kaidah KBBI dan EYD V, bentuk baku adalah \"paradoks\", sedangkan \"paradox\" merupakan bentuk tidak baku."
   },
   {
     "id": "TWK-157",
@@ -4910,7 +4910,7 @@
       },
       {
         "key": "B",
-        "text": "Penulisan yang benar adalah \"paradoks\" (bukan \"paradox\")"
+        "text": "Penulisan yang benar adalah \"paradox\" (bukan \"paradoks\")"
       },
       {
         "key": "C",
@@ -9707,7 +9707,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #1] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kedaulatan Rakyat\" merujuk pada...",
+    "question": "[Latihan Pasal #1] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kedaulatan Rakyat\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -9738,7 +9738,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #2] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Negara Hukum\" merujuk pada...",
+    "question": "[Latihan Pasal #2] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Negara Hukum\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -9769,7 +9769,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #3] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kekuasaan Eksekutif\" merujuk pada...",
+    "question": "[Latihan Pasal #3] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kekuasaan Eksekutif\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -9800,7 +9800,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #4] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Masa Jabatan Presiden\" merujuk pada...",
+    "question": "[Latihan Pasal #4] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Masa Jabatan Presiden\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -9831,7 +9831,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #5] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kementerian Negara\" merujuk pada...",
+    "question": "[Latihan Pasal #5] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kementerian Negara\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -9862,7 +9862,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #6] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Pemerintahan Daerah\" merujuk pada...",
+    "question": "[Latihan Pasal #6] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Pemerintahan Daerah\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -9893,7 +9893,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #7] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kekuasaan Legislatif\" merujuk pada...",
+    "question": "[Latihan Pasal #7] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kekuasaan Legislatif\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -9924,7 +9924,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #8] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kewenangan DPD\" merujuk pada...",
+    "question": "[Latihan Pasal #8] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kewenangan DPD\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -9955,7 +9955,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #9] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"BPK\" merujuk pada...",
+    "question": "[Latihan Pasal #9] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"BPK\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -9986,7 +9986,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #10] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Mahkamah Agung\" merujuk pada...",
+    "question": "[Latihan Pasal #10] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Mahkamah Agung\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10017,7 +10017,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #11] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Komisi Yudisial\" merujuk pada...",
+    "question": "[Latihan Pasal #11] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Komisi Yudisial\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10048,7 +10048,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #12] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Persamaan di Hadapan Hukum\" merujuk pada...",
+    "question": "[Latihan Pasal #12] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Persamaan di Hadapan Hukum\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10079,7 +10079,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #13] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Hak Hidup\" merujuk pada...",
+    "question": "[Latihan Pasal #13] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Hak Hidup\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10110,7 +10110,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #14] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kebebasan Beragama\" merujuk pada...",
+    "question": "[Latihan Pasal #14] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kebebasan Beragama\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10141,7 +10141,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #15] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Jaminan Beribadah\" merujuk pada...",
+    "question": "[Latihan Pasal #15] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Jaminan Beribadah\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10172,7 +10172,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #16] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Pertahanan dan Keamanan\" merujuk pada...",
+    "question": "[Latihan Pasal #16] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Pertahanan dan Keamanan\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10203,7 +10203,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #17] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Hak Pendidikan\" merujuk pada...",
+    "question": "[Latihan Pasal #17] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Hak Pendidikan\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10234,7 +10234,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #18] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Anggaran Pendidikan\" merujuk pada...",
+    "question": "[Latihan Pasal #18] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Anggaran Pendidikan\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10265,7 +10265,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #19] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Perekonomian Nasional\" merujuk pada...",
+    "question": "[Latihan Pasal #19] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Perekonomian Nasional\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10296,7 +10296,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #20] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kesejahteraan Sosial\" merujuk pada...",
+    "question": "[Latihan Pasal #20] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kesejahteraan Sosial\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10327,7 +10327,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #21] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Atribut Negara\" merujuk pada...",
+    "question": "[Latihan Pasal #21] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Atribut Negara\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10358,7 +10358,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #22] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Bahasa Negara\" merujuk pada...",
+    "question": "[Latihan Pasal #22] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Bahasa Negara\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10389,7 +10389,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #23] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Lambang Negara\" merujuk pada...",
+    "question": "[Latihan Pasal #23] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Lambang Negara\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10420,7 +10420,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #24] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Lagu Kebangsaan\" merujuk pada...",
+    "question": "[Latihan Pasal #24] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Lagu Kebangsaan\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10451,7 +10451,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #25] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Bentuk Negara\" merujuk pada...",
+    "question": "[Latihan Pasal #25] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Bentuk Negara\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10482,7 +10482,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #26] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kedaulatan Rakyat\" merujuk pada...",
+    "question": "[Latihan Pasal #26] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Kedaulatan Rakyat\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -10513,7 +10513,7 @@
     "category": "TWK",
     "subtopic": "UUD 1945",
     "difficulty": "Sulit",
-    "question": "[Studi Kasus #27] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Negara Hukum\" merujuk pada...",
+    "question": "[Latihan Pasal #27] Dalam penyelenggaraan pemerintahan yang konstitusional, dasar hukum mengenai \"Negara Hukum\" merujuk pada...",
     "options": [
       {
         "key": "A",
@@ -12528,534 +12528,317 @@
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 10, 6, 14, 12, 18, 24, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 11, 6, 15, 12, 19, 24, ...",
     "options": [
       {
         "key": "A",
-        "text": "22"
+        "text": "23"
       },
       {
         "key": "B",
-        "text": "10"
+        "text": "11"
       },
       {
         "key": "C",
-        "text": "14"
+        "text": "15"
       },
       {
         "key": "D",
-        "text": "16"
+        "text": "17"
       },
       {
         "key": "E",
-        "text": "25"
+        "text": "26"
       }
     ],
     "correctKey": "A",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 4 (10, 14, 18), sehingga suku ke-8 adalah 18 + 4 = 22."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 4 (11, 15, 19), sehingga suku ke-8 adalah 19 + 4 = 23."
   },
   {
     "id": "TIU-066",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 12, 8, 17, 16, 22, 32, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 13, 8, 18, 16, 23, 32, ...",
     "options": [
       {
         "key": "A",
-        "text": "33"
+        "text": "34"
       },
       {
         "key": "B",
-        "text": "31"
+        "text": "32"
       },
       {
         "key": "C",
-        "text": "27"
+        "text": "28"
       },
       {
         "key": "D",
-        "text": "26"
+        "text": "27"
       },
       {
         "key": "E",
-        "text": "35"
+        "text": "36"
       }
     ],
     "correctKey": "C",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 5 (12, 17, 22), sehingga suku ke-8 adalah 22 + 5 = 27."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 5 (13, 18, 23), sehingga suku ke-8 adalah 23 + 5 = 28."
   },
   {
     "id": "TIU-067",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 14, 10, 20, 20, 26, 40, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 15, 10, 21, 20, 27, 40, ...",
     "options": [
       {
         "key": "A",
-        "text": "35"
+        "text": "36"
       },
       {
         "key": "B",
-        "text": "47"
+        "text": "48"
       },
       {
         "key": "C",
-        "text": "44"
+        "text": "45"
       },
       {
         "key": "D",
-        "text": "32"
+        "text": "33"
       },
       {
         "key": "E",
-        "text": "38"
+        "text": "39"
       }
     ],
     "correctKey": "D",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 6 (14, 20, 26), sehingga suku ke-8 adalah 26 + 6 = 32."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 6 (15, 21, 27), sehingga suku ke-8 adalah 27 + 6 = 33."
   },
   {
     "id": "TIU-068",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 16, 12, 23, 24, 30, 48, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 20, 12, 27, 24, 34, 48, ...",
     "options": [
       {
         "key": "A",
-        "text": "31"
+        "text": "35"
       },
       {
         "key": "B",
-        "text": "37"
+        "text": "41"
       },
       {
         "key": "C",
-        "text": "38"
+        "text": "42"
       },
       {
         "key": "D",
-        "text": "36"
+        "text": "40"
       },
       {
         "key": "E",
-        "text": "33"
+        "text": "37"
       }
     ],
     "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 7 (16, 23, 30), sehingga suku ke-8 adalah 30 + 7 = 37."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 7 (20, 27, 34), sehingga suku ke-8 adalah 34 + 7 = 41."
   },
   {
     "id": "TIU-069",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 18, 14, 26, 28, 34, 56, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 19, 14, 27, 28, 35, 56, ...",
     "options": [
       {
         "key": "A",
-        "text": "40"
-      },
-      {
-        "key": "B",
-        "text": "45"
-      },
-      {
-        "key": "C",
         "text": "41"
       },
       {
-        "key": "D",
+        "key": "B",
+        "text": "46"
+      },
+      {
+        "key": "C",
         "text": "42"
       },
       {
+        "key": "D",
+        "text": "43"
+      },
+      {
         "key": "E",
-        "text": "39"
+        "text": "40"
       }
     ],
     "correctKey": "D",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 8 (18, 26, 34), sehingga suku ke-8 adalah 34 + 8 = 42."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 8 (19, 27, 35), sehingga suku ke-8 adalah 35 + 8 = 43."
   },
   {
     "id": "TIU-070",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 20, 16, 29, 32, 38, 64, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 21, 16, 30, 32, 39, 64, ...",
     "options": [
       {
         "key": "A",
-        "text": "47"
+        "text": "48"
       },
       {
         "key": "B",
-        "text": "41"
+        "text": "42"
       },
       {
         "key": "C",
-        "text": "43"
+        "text": "44"
       },
       {
         "key": "D",
-        "text": "53"
+        "text": "54"
       },
       {
         "key": "E",
-        "text": "49"
+        "text": "50"
       }
     ],
     "correctKey": "A",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 9 (20, 29, 38), sehingga suku ke-8 adalah 38 + 9 = 47."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 9 (21, 30, 39), sehingga suku ke-8 adalah 39 + 9 = 48."
   },
   {
     "id": "TIU-071",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 22, 18, 26, 36, 30, 72, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 23, 18, 27, 36, 31, 72, ...",
     "options": [
       {
         "key": "A",
-        "text": "38"
+        "text": "39"
       },
       {
         "key": "B",
-        "text": "34"
+        "text": "35"
       },
       {
         "key": "C",
-        "text": "22"
+        "text": "23"
       },
       {
         "key": "D",
-        "text": "31"
+        "text": "32"
       },
       {
         "key": "E",
-        "text": "40"
+        "text": "41"
       }
     ],
     "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 4 (22, 26, 30), sehingga suku ke-8 adalah 30 + 4 = 34."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 4 (23, 27, 31), sehingga suku ke-8 adalah 31 + 4 = 35."
   },
   {
     "id": "TIU-072",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 24, 6, 29, 12, 34, 24, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 25, 6, 30, 12, 35, 24, ...",
     "options": [
       {
         "key": "A",
-        "text": "39"
+        "text": "40"
       },
       {
         "key": "B",
-        "text": "35"
+        "text": "36"
       },
       {
         "key": "C",
-        "text": "38"
+        "text": "39"
       },
       {
         "key": "D",
-        "text": "47"
+        "text": "48"
       },
       {
         "key": "E",
-        "text": "37"
+        "text": "38"
       }
     ],
     "correctKey": "A",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 5 (24, 29, 34), sehingga suku ke-8 adalah 34 + 5 = 39."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 5 (25, 30, 35), sehingga suku ke-8 adalah 35 + 5 = 40."
   },
   {
     "id": "TIU-073",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 26, 8, 32, 16, 38, 32, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 27, 8, 33, 16, 39, 32, ...",
     "options": [
       {
         "key": "A",
-        "text": "54"
+        "text": "55"
       },
       {
         "key": "B",
-        "text": "44"
+        "text": "45"
       },
       {
         "key": "C",
-        "text": "46"
+        "text": "47"
       },
       {
         "key": "D",
-        "text": "48"
+        "text": "49"
       },
       {
         "key": "E",
-        "text": "45"
+        "text": "46"
       }
     ],
     "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 6 (26, 32, 38), sehingga suku ke-8 adalah 38 + 6 = 44."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 6 (27, 33, 39), sehingga suku ke-8 adalah 39 + 6 = 45."
   },
   {
     "id": "TIU-074",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 28, 10, 35, 20, 42, 40, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 29, 10, 36, 20, 43, 40, ...",
     "options": [
       {
         "key": "A",
-        "text": "41"
+        "text": "42"
       },
       {
         "key": "B",
-        "text": "37"
+        "text": "38"
       },
       {
         "key": "C",
-        "text": "49"
+        "text": "50"
       },
       {
         "key": "D",
-        "text": "46"
+        "text": "47"
       },
       {
         "key": "E",
-        "text": "43"
+        "text": "44"
       }
     ],
     "correctKey": "C",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 7 (28, 35, 42), sehingga suku ke-8 adalah 42 + 7 = 49."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 7 (29, 36, 43), sehingga suku ke-8 adalah 43 + 7 = 50."
   },
   {
     "id": "TIU-075",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 30, 12, 38, 24, 46, 48, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "58"
-      },
-      {
-        "key": "B",
-        "text": "55"
-      },
-      {
-        "key": "C",
-        "text": "54"
-      },
-      {
-        "key": "D",
-        "text": "48"
-      },
-      {
-        "key": "E",
-        "text": "62"
-      }
-    ],
-    "correctKey": "C",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 8 (30, 38, 46), sehingga suku ke-8 adalah 46 + 8 = 54."
-  },
-  {
-    "id": "TIU-076",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 10, 14, 19, 28, 28, 56, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "29"
-      },
-      {
-        "key": "B",
-        "text": "37"
-      },
-      {
-        "key": "C",
-        "text": "41"
-      },
-      {
-        "key": "D",
-        "text": "35"
-      },
-      {
-        "key": "E",
-        "text": "25"
-      }
-    ],
-    "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 9 (10, 19, 28), sehingga suku ke-8 adalah 28 + 9 = 37."
-  },
-  {
-    "id": "TIU-077",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 12, 16, 16, 32, 20, 64, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "20"
-      },
-      {
-        "key": "B",
-        "text": "34"
-      },
-      {
-        "key": "C",
-        "text": "24"
-      },
-      {
-        "key": "D",
-        "text": "12"
-      },
-      {
-        "key": "E",
-        "text": "36"
-      }
-    ],
-    "correctKey": "C",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 4 (12, 16, 20), sehingga suku ke-8 adalah 20 + 4 = 24."
-  },
-  {
-    "id": "TIU-078",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 14, 18, 19, 36, 24, 72, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "41"
-      },
-      {
-        "key": "B",
-        "text": "33"
-      },
-      {
-        "key": "C",
-        "text": "29"
-      },
-      {
-        "key": "D",
-        "text": "23"
-      },
-      {
-        "key": "E",
-        "text": "32"
-      }
-    ],
-    "correctKey": "C",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 5 (14, 19, 24), sehingga suku ke-8 adalah 24 + 5 = 29."
-  },
-  {
-    "id": "TIU-079",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 16, 6, 22, 12, 28, 24, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "46"
-      },
-      {
-        "key": "B",
-        "text": "34"
-      },
-      {
-        "key": "C",
-        "text": "35"
-      },
-      {
-        "key": "D",
-        "text": "22"
-      },
-      {
-        "key": "E",
-        "text": "44"
-      }
-    ],
-    "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 6 (16, 22, 28), sehingga suku ke-8 adalah 28 + 6 = 34."
-  },
-  {
-    "id": "TIU-080",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 18, 8, 25, 16, 32, 32, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "47"
-      },
-      {
-        "key": "B",
-        "text": "38"
-      },
-      {
-        "key": "C",
-        "text": "31"
-      },
-      {
-        "key": "D",
-        "text": "39"
-      },
-      {
-        "key": "E",
-        "text": "41"
-      }
-    ],
-    "correctKey": "D",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 7 (18, 25, 32), sehingga suku ke-8 adalah 32 + 7 = 39."
-  },
-  {
-    "id": "TIU-081",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 20, 10, 28, 20, 36, 40, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "44"
-      },
-      {
-        "key": "B",
-        "text": "43"
-      },
-      {
-        "key": "C",
-        "text": "41"
-      },
-      {
-        "key": "D",
-        "text": "38"
-      },
-      {
-        "key": "E",
-        "text": "52"
-      }
-    ],
-    "correctKey": "A",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 8 (20, 28, 36), sehingga suku ke-8 adalah 36 + 8 = 44."
-  },
-  {
-    "id": "TIU-082",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 22, 12, 31, 24, 40, 48, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 31, 12, 39, 24, 47, 48, ...",
     "options": [
       {
         "key": "A",
@@ -13063,65 +12846,313 @@
       },
       {
         "key": "B",
-        "text": "55"
+        "text": "56"
       },
       {
         "key": "C",
-        "text": "41"
+        "text": "55"
       },
       {
         "key": "D",
-        "text": "51"
+        "text": "49"
       },
       {
         "key": "E",
-        "text": "49"
+        "text": "63"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 8 (31, 39, 47), sehingga suku ke-8 adalah 47 + 8 = 55."
+  },
+  {
+    "id": "TIU-076",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 11, 14, 20, 28, 29, 56, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "30"
+      },
+      {
+        "key": "B",
+        "text": "38"
+      },
+      {
+        "key": "C",
+        "text": "42"
+      },
+      {
+        "key": "D",
+        "text": "36"
+      },
+      {
+        "key": "E",
+        "text": "26"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 9 (11, 20, 29), sehingga suku ke-8 adalah 29 + 9 = 38."
+  },
+  {
+    "id": "TIU-077",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 13, 16, 17, 32, 21, 64, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "21"
+      },
+      {
+        "key": "B",
+        "text": "35"
+      },
+      {
+        "key": "C",
+        "text": "25"
+      },
+      {
+        "key": "D",
+        "text": "13"
+      },
+      {
+        "key": "E",
+        "text": "37"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 4 (13, 17, 21), sehingga suku ke-8 adalah 21 + 4 = 25."
+  },
+  {
+    "id": "TIU-078",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 15, 18, 20, 36, 25, 72, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "42"
+      },
+      {
+        "key": "B",
+        "text": "34"
+      },
+      {
+        "key": "C",
+        "text": "30"
+      },
+      {
+        "key": "D",
+        "text": "24"
+      },
+      {
+        "key": "E",
+        "text": "33"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 5 (15, 20, 25), sehingga suku ke-8 adalah 25 + 5 = 30."
+  },
+  {
+    "id": "TIU-079",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 17, 6, 23, 12, 29, 24, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "47"
+      },
+      {
+        "key": "B",
+        "text": "35"
+      },
+      {
+        "key": "C",
+        "text": "36"
+      },
+      {
+        "key": "D",
+        "text": "23"
+      },
+      {
+        "key": "E",
+        "text": "45"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 6 (17, 23, 29), sehingga suku ke-8 adalah 29 + 6 = 35."
+  },
+  {
+    "id": "TIU-080",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 19, 8, 26, 16, 33, 32, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "48"
+      },
+      {
+        "key": "B",
+        "text": "39"
+      },
+      {
+        "key": "C",
+        "text": "32"
+      },
+      {
+        "key": "D",
+        "text": "40"
+      },
+      {
+        "key": "E",
+        "text": "42"
+      }
+    ],
+    "correctKey": "D",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 7 (19, 26, 33), sehingga suku ke-8 adalah 33 + 7 = 40."
+  },
+  {
+    "id": "TIU-081",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 21, 10, 29, 20, 37, 40, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "45"
+      },
+      {
+        "key": "B",
+        "text": "44"
+      },
+      {
+        "key": "C",
+        "text": "42"
+      },
+      {
+        "key": "D",
+        "text": "39"
+      },
+      {
+        "key": "E",
+        "text": "53"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 8 (21, 29, 37), sehingga suku ke-8 adalah 37 + 8 = 45."
+  },
+  {
+    "id": "TIU-082",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 23, 12, 32, 24, 41, 48, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "60"
+      },
+      {
+        "key": "B",
+        "text": "56"
+      },
+      {
+        "key": "C",
+        "text": "42"
+      },
+      {
+        "key": "D",
+        "text": "52"
+      },
+      {
+        "key": "E",
+        "text": "50"
       }
     ],
     "correctKey": "E",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 9 (22, 31, 40), sehingga suku ke-8 adalah 40 + 9 = 49."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 9 (23, 32, 41), sehingga suku ke-8 adalah 41 + 9 = 50."
   },
   {
     "id": "TIU-083",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 24, 14, 28, 28, 32, 56, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 25, 14, 29, 28, 33, 56, ...",
     "options": [
       {
         "key": "A",
-        "text": "32"
+        "text": "33"
       },
       {
         "key": "B",
-        "text": "44"
+        "text": "45"
       },
       {
         "key": "C",
-        "text": "30"
+        "text": "31"
       },
       {
         "key": "D",
-        "text": "34"
+        "text": "35"
       },
       {
         "key": "E",
-        "text": "36"
+        "text": "37"
       }
     ],
     "correctKey": "E",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 4 (24, 28, 32), sehingga suku ke-8 adalah 32 + 4 = 36."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 4 (25, 29, 33), sehingga suku ke-8 adalah 33 + 4 = 37."
   },
   {
     "id": "TIU-084",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 26, 16, 31, 32, 36, 64, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 30, 16, 35, 32, 40, 64, ...",
     "options": [
       {
         "key": "A",
-        "text": "41"
+        "text": "45"
+      },
+      {
+        "key": "B",
+        "text": "53"
+      },
+      {
+        "key": "C",
+        "text": "44"
+      },
+      {
+        "key": "D",
+        "text": "33"
+      },
+      {
+        "key": "E",
+        "text": "57"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 5 (30, 35, 40), sehingga suku ke-8 adalah 40 + 5 = 45."
+  },
+  {
+    "id": "TIU-085",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 29, 18, 35, 36, 41, 72, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "47"
       },
       {
         "key": "B",
@@ -13129,11 +13160,11 @@
       },
       {
         "key": "C",
-        "text": "40"
+        "text": "51"
       },
       {
         "key": "D",
-        "text": "29"
+        "text": "62"
       },
       {
         "key": "E",
@@ -13141,572 +13172,138 @@
       }
     ],
     "correctKey": "A",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 5 (26, 31, 36), sehingga suku ke-8 adalah 36 + 5 = 41."
-  },
-  {
-    "id": "TIU-085",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 28, 18, 34, 36, 40, 72, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "46"
-      },
-      {
-        "key": "B",
-        "text": "48"
-      },
-      {
-        "key": "C",
-        "text": "50"
-      },
-      {
-        "key": "D",
-        "text": "61"
-      },
-      {
-        "key": "E",
-        "text": "52"
-      }
-    ],
-    "correctKey": "A",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 6 (28, 34, 40), sehingga suku ke-8 adalah 40 + 6 = 46."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 6 (29, 35, 41), sehingga suku ke-8 adalah 41 + 6 = 47."
   },
   {
     "id": "TIU-086",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 30, 6, 37, 12, 44, 24, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 31, 6, 38, 12, 45, 24, ...",
     "options": [
       {
         "key": "A",
-        "text": "66"
+        "text": "67"
       },
       {
         "key": "B",
-        "text": "43"
+        "text": "44"
       },
       {
         "key": "C",
-        "text": "50"
-      },
-      {
-        "key": "D",
         "text": "51"
       },
       {
+        "key": "D",
+        "text": "52"
+      },
+      {
         "key": "E",
-        "text": "55"
+        "text": "56"
       }
     ],
     "correctKey": "D",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 7 (30, 37, 44), sehingga suku ke-8 adalah 44 + 7 = 51."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 7 (31, 38, 45), sehingga suku ke-8 adalah 45 + 7 = 52."
   },
   {
     "id": "TIU-087",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 10, 8, 18, 16, 26, 32, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 11, 8, 19, 16, 27, 32, ...",
     "options": [
       {
         "key": "A",
-        "text": "31"
+        "text": "32"
       },
       {
         "key": "B",
-        "text": "40"
+        "text": "41"
       },
       {
         "key": "C",
-        "text": "44"
+        "text": "45"
       },
       {
         "key": "D",
-        "text": "22"
+        "text": "23"
       },
       {
         "key": "E",
-        "text": "34"
+        "text": "35"
       }
     ],
     "correctKey": "E",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 8 (10, 18, 26), sehingga suku ke-8 adalah 26 + 8 = 34."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 8 (11, 19, 27), sehingga suku ke-8 adalah 27 + 8 = 35."
   },
   {
     "id": "TIU-088",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 12, 10, 21, 20, 30, 40, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 13, 10, 22, 20, 31, 40, ...",
     "options": [
       {
         "key": "A",
-        "text": "38"
-      },
-      {
-        "key": "B",
-        "text": "41"
-      },
-      {
-        "key": "C",
-        "text": "47"
-      },
-      {
-        "key": "D",
         "text": "39"
       },
       {
+        "key": "B",
+        "text": "42"
+      },
+      {
+        "key": "C",
+        "text": "48"
+      },
+      {
+        "key": "D",
+        "text": "40"
+      },
+      {
         "key": "E",
-        "text": "31"
+        "text": "32"
       }
     ],
     "correctKey": "D",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 9 (12, 21, 30), sehingga suku ke-8 adalah 30 + 9 = 39."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 9 (13, 22, 31), sehingga suku ke-8 adalah 31 + 9 = 40."
   },
   {
     "id": "TIU-089",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 14, 12, 18, 24, 22, 48, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 15, 12, 19, 24, 23, 48, ...",
     "options": [
       {
         "key": "A",
-        "text": "38"
+        "text": "39"
       },
       {
         "key": "B",
-        "text": "26"
+        "text": "27"
       },
       {
         "key": "C",
-        "text": "41"
+        "text": "42"
       },
       {
         "key": "D",
-        "text": "34"
+        "text": "35"
       },
       {
         "key": "E",
-        "text": "28"
+        "text": "29"
       }
     ],
     "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 4 (14, 18, 22), sehingga suku ke-8 adalah 22 + 4 = 26."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 4 (15, 19, 23), sehingga suku ke-8 adalah 23 + 4 = 27."
   },
   {
     "id": "TIU-090",
     "category": "TIU",
     "subtopic": "Deret Angka",
     "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 16, 14, 21, 28, 26, 56, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "41"
-      },
-      {
-        "key": "B",
-        "text": "31"
-      },
-      {
-        "key": "C",
-        "text": "25"
-      },
-      {
-        "key": "D",
-        "text": "39"
-      },
-      {
-        "key": "E",
-        "text": "37"
-      }
-    ],
-    "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 5 (16, 21, 26), sehingga suku ke-8 adalah 26 + 5 = 31."
-  },
-  {
-    "id": "TIU-091",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 18, 16, 24, 32, 30, 64, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "44"
-      },
-      {
-        "key": "B",
-        "text": "36"
-      },
-      {
-        "key": "C",
-        "text": "37"
-      },
-      {
-        "key": "D",
-        "text": "51"
-      },
-      {
-        "key": "E",
-        "text": "24"
-      }
-    ],
-    "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 6 (18, 24, 30), sehingga suku ke-8 adalah 30 + 6 = 36."
-  },
-  {
-    "id": "TIU-092",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 20, 18, 27, 36, 34, 72, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "41"
-      },
-      {
-        "key": "B",
-        "text": "40"
-      },
-      {
-        "key": "C",
-        "text": "39"
-      },
-      {
-        "key": "D",
-        "text": "33"
-      },
-      {
-        "key": "E",
-        "text": "53"
-      }
-    ],
-    "correctKey": "A",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 7 (20, 27, 34), sehingga suku ke-8 adalah 34 + 7 = 41."
-  },
-  {
-    "id": "TIU-093",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 22, 6, 30, 12, 38, 24, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "52"
-      },
-      {
-        "key": "B",
-        "text": "47"
-      },
-      {
-        "key": "C",
-        "text": "56"
-      },
-      {
-        "key": "D",
-        "text": "46"
-      },
-      {
-        "key": "E",
-        "text": "40"
-      }
-    ],
-    "correctKey": "D",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 8 (22, 30, 38), sehingga suku ke-8 adalah 38 + 8 = 46."
-  },
-  {
-    "id": "TIU-094",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 24, 8, 33, 16, 42, 32, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "45"
-      },
-      {
-        "key": "B",
-        "text": "66"
-      },
-      {
-        "key": "C",
-        "text": "51"
-      },
-      {
-        "key": "D",
-        "text": "55"
-      },
-      {
-        "key": "E",
-        "text": "63"
-      }
-    ],
-    "correctKey": "C",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 9 (24, 33, 42), sehingga suku ke-8 adalah 42 + 9 = 51."
-  },
-  {
-    "id": "TIU-095",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 26, 10, 30, 20, 34, 40, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "26"
-      },
-      {
-        "key": "B",
-        "text": "35"
-      },
-      {
-        "key": "C",
-        "text": "39"
-      },
-      {
-        "key": "D",
-        "text": "44"
-      },
-      {
-        "key": "E",
-        "text": "38"
-      }
-    ],
-    "correctKey": "E",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 4 (26, 30, 34), sehingga suku ke-8 adalah 34 + 4 = 38."
-  },
-  {
-    "id": "TIU-096",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 28, 12, 33, 24, 38, 48, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "53"
-      },
-      {
-        "key": "B",
-        "text": "43"
-      },
-      {
-        "key": "C",
-        "text": "45"
-      },
-      {
-        "key": "D",
-        "text": "35"
-      },
-      {
-        "key": "E",
-        "text": "40"
-      }
-    ],
-    "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 5 (28, 33, 38), sehingga suku ke-8 adalah 38 + 5 = 43."
-  },
-  {
-    "id": "TIU-097",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 30, 14, 36, 28, 42, 56, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "36"
-      },
-      {
-        "key": "B",
-        "text": "48"
-      },
-      {
-        "key": "C",
-        "text": "40"
-      },
-      {
-        "key": "D",
-        "text": "56"
-      },
-      {
-        "key": "E",
-        "text": "46"
-      }
-    ],
-    "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 6 (30, 36, 42), sehingga suku ke-8 adalah 42 + 6 = 48."
-  },
-  {
-    "id": "TIU-098",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 10, 16, 17, 32, 24, 64, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "25"
-      },
-      {
-        "key": "B",
-        "text": "43"
-      },
-      {
-        "key": "C",
-        "text": "37"
-      },
-      {
-        "key": "D",
-        "text": "31"
-      },
-      {
-        "key": "E",
-        "text": "27"
-      }
-    ],
-    "correctKey": "D",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 7 (10, 17, 24), sehingga suku ke-8 adalah 24 + 7 = 31."
-  },
-  {
-    "id": "TIU-099",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 12, 18, 20, 36, 28, 72, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "32"
-      },
-      {
-        "key": "B",
-        "text": "51"
-      },
-      {
-        "key": "C",
-        "text": "36"
-      },
-      {
-        "key": "D",
-        "text": "40"
-      },
-      {
-        "key": "E",
-        "text": "33"
-      }
-    ],
-    "correctKey": "C",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 8 (12, 20, 28), sehingga suku ke-8 adalah 28 + 8 = 36."
-  },
-  {
-    "id": "TIU-100",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 14, 6, 23, 12, 32, 24, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "41"
-      },
-      {
-        "key": "B",
-        "text": "33"
-      },
-      {
-        "key": "C",
-        "text": "45"
-      },
-      {
-        "key": "D",
-        "text": "51"
-      },
-      {
-        "key": "E",
-        "text": "35"
-      }
-    ],
-    "correctKey": "A",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 9 (14, 23, 32), sehingga suku ke-8 adalah 32 + 9 = 41."
-  },
-  {
-    "id": "TIU-101",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 16, 8, 20, 16, 24, 32, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "25"
-      },
-      {
-        "key": "B",
-        "text": "28"
-      },
-      {
-        "key": "C",
-        "text": "36"
-      },
-      {
-        "key": "D",
-        "text": "32"
-      },
-      {
-        "key": "E",
-        "text": "43"
-      }
-    ],
-    "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 4 (16, 20, 24), sehingga suku ke-8 adalah 24 + 4 = 28."
-  },
-  {
-    "id": "TIU-102",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 18, 10, 23, 20, 28, 40, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "41"
-      },
-      {
-        "key": "B",
-        "text": "31"
-      },
-      {
-        "key": "C",
-        "text": "27"
-      },
-      {
-        "key": "D",
-        "text": "32"
-      },
-      {
-        "key": "E",
-        "text": "33"
-      }
-    ],
-    "correctKey": "E",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 5 (18, 23, 28), sehingga suku ke-8 adalah 28 + 5 = 33."
-  },
-  {
-    "id": "TIU-103",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 20, 12, 26, 24, 32, 48, ...",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 17, 14, 22, 28, 27, 56, ...",
     "options": [
       {
         "key": "A",
@@ -13714,7 +13311,7 @@
       },
       {
         "key": "B",
-        "text": "38"
+        "text": "32"
       },
       {
         "key": "C",
@@ -13722,7 +13319,596 @@
       },
       {
         "key": "D",
+        "text": "40"
+      },
+      {
+        "key": "E",
+        "text": "38"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 5 (17, 22, 27), sehingga suku ke-8 adalah 27 + 5 = 32."
+  },
+  {
+    "id": "TIU-091",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 19, 16, 25, 32, 31, 64, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "45"
+      },
+      {
+        "key": "B",
+        "text": "37"
+      },
+      {
+        "key": "C",
+        "text": "38"
+      },
+      {
+        "key": "D",
+        "text": "52"
+      },
+      {
+        "key": "E",
+        "text": "25"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 6 (19, 25, 31), sehingga suku ke-8 adalah 31 + 6 = 37."
+  },
+  {
+    "id": "TIU-092",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 21, 18, 28, 36, 35, 72, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "42"
+      },
+      {
+        "key": "B",
+        "text": "41"
+      },
+      {
+        "key": "C",
+        "text": "40"
+      },
+      {
+        "key": "D",
+        "text": "34"
+      },
+      {
+        "key": "E",
+        "text": "54"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 7 (21, 28, 35), sehingga suku ke-8 adalah 35 + 7 = 42."
+  },
+  {
+    "id": "TIU-093",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 23, 6, 31, 12, 39, 24, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "53"
+      },
+      {
+        "key": "B",
         "text": "48"
+      },
+      {
+        "key": "C",
+        "text": "57"
+      },
+      {
+        "key": "D",
+        "text": "47"
+      },
+      {
+        "key": "E",
+        "text": "41"
+      }
+    ],
+    "correctKey": "D",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 8 (23, 31, 39), sehingga suku ke-8 adalah 39 + 8 = 47."
+  },
+  {
+    "id": "TIU-094",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 25, 8, 34, 16, 43, 32, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "46"
+      },
+      {
+        "key": "B",
+        "text": "67"
+      },
+      {
+        "key": "C",
+        "text": "52"
+      },
+      {
+        "key": "D",
+        "text": "56"
+      },
+      {
+        "key": "E",
+        "text": "64"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 9 (25, 34, 43), sehingga suku ke-8 adalah 43 + 9 = 52."
+  },
+  {
+    "id": "TIU-095",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 27, 10, 31, 20, 35, 40, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "27"
+      },
+      {
+        "key": "B",
+        "text": "36"
+      },
+      {
+        "key": "C",
+        "text": "40"
+      },
+      {
+        "key": "D",
+        "text": "45"
+      },
+      {
+        "key": "E",
+        "text": "39"
+      }
+    ],
+    "correctKey": "E",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 4 (27, 31, 35), sehingga suku ke-8 adalah 35 + 4 = 39."
+  },
+  {
+    "id": "TIU-096",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 29, 12, 34, 24, 39, 48, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "54"
+      },
+      {
+        "key": "B",
+        "text": "44"
+      },
+      {
+        "key": "C",
+        "text": "46"
+      },
+      {
+        "key": "D",
+        "text": "36"
+      },
+      {
+        "key": "E",
+        "text": "41"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 5 (29, 34, 39), sehingga suku ke-8 adalah 39 + 5 = 44."
+  },
+  {
+    "id": "TIU-097",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 31, 14, 37, 28, 43, 56, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "37"
+      },
+      {
+        "key": "B",
+        "text": "49"
+      },
+      {
+        "key": "C",
+        "text": "41"
+      },
+      {
+        "key": "D",
+        "text": "57"
+      },
+      {
+        "key": "E",
+        "text": "47"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 6 (31, 37, 43), sehingga suku ke-8 adalah 43 + 6 = 49."
+  },
+  {
+    "id": "TIU-098",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 11, 16, 18, 32, 25, 64, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "26"
+      },
+      {
+        "key": "B",
+        "text": "44"
+      },
+      {
+        "key": "C",
+        "text": "38"
+      },
+      {
+        "key": "D",
+        "text": "32"
+      },
+      {
+        "key": "E",
+        "text": "28"
+      }
+    ],
+    "correctKey": "D",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 7 (11, 18, 25), sehingga suku ke-8 adalah 25 + 7 = 32."
+  },
+  {
+    "id": "TIU-099",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 13, 18, 21, 36, 29, 72, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "33"
+      },
+      {
+        "key": "B",
+        "text": "52"
+      },
+      {
+        "key": "C",
+        "text": "37"
+      },
+      {
+        "key": "D",
+        "text": "41"
+      },
+      {
+        "key": "E",
+        "text": "34"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 8 (13, 21, 29), sehingga suku ke-8 adalah 29 + 8 = 37."
+  },
+  {
+    "id": "TIU-100",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 15, 6, 24, 12, 33, 24, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "42"
+      },
+      {
+        "key": "B",
+        "text": "34"
+      },
+      {
+        "key": "C",
+        "text": "46"
+      },
+      {
+        "key": "D",
+        "text": "52"
+      },
+      {
+        "key": "E",
+        "text": "36"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 9 (15, 24, 33), sehingga suku ke-8 adalah 33 + 9 = 42."
+  },
+  {
+    "id": "TIU-101",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 17, 8, 21, 16, 25, 32, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "26"
+      },
+      {
+        "key": "B",
+        "text": "29"
+      },
+      {
+        "key": "C",
+        "text": "37"
+      },
+      {
+        "key": "D",
+        "text": "33"
+      },
+      {
+        "key": "E",
+        "text": "44"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 4 (17, 21, 25), sehingga suku ke-8 adalah 25 + 4 = 29."
+  },
+  {
+    "id": "TIU-102",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 19, 10, 24, 20, 29, 40, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "42"
+      },
+      {
+        "key": "B",
+        "text": "32"
+      },
+      {
+        "key": "C",
+        "text": "28"
+      },
+      {
+        "key": "D",
+        "text": "33"
+      },
+      {
+        "key": "E",
+        "text": "34"
+      }
+    ],
+    "correctKey": "E",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 5 (19, 24, 29), sehingga suku ke-8 adalah 29 + 5 = 34."
+  },
+  {
+    "id": "TIU-103",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 6, 21, 12, 27, 24, 33, 48, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "43"
+      },
+      {
+        "key": "B",
+        "text": "39"
+      },
+      {
+        "key": "C",
+        "text": "27"
+      },
+      {
+        "key": "D",
+        "text": "49"
+      },
+      {
+        "key": "E",
+        "text": "31"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 6 (21, 27, 33), sehingga suku ke-8 adalah 33 + 6 = 39."
+  },
+  {
+    "id": "TIU-104",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 23, 14, 30, 28, 37, 56, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "54"
+      },
+      {
+        "key": "B",
+        "text": "36"
+      },
+      {
+        "key": "C",
+        "text": "59"
+      },
+      {
+        "key": "D",
+        "text": "43"
+      },
+      {
+        "key": "E",
+        "text": "44"
+      }
+    ],
+    "correctKey": "E",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 7 (23, 30, 37), sehingga suku ke-8 adalah 37 + 7 = 44."
+  },
+  {
+    "id": "TIU-105",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 25, 16, 33, 32, 41, 64, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "49"
+      },
+      {
+        "key": "B",
+        "text": "52"
+      },
+      {
+        "key": "C",
+        "text": "50"
+      },
+      {
+        "key": "D",
+        "text": "64"
+      },
+      {
+        "key": "E",
+        "text": "47"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 8 (25, 33, 41), sehingga suku ke-8 adalah 41 + 8 = 49."
+  },
+  {
+    "id": "TIU-106",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 30, 18, 39, 36, 48, 72, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "72"
+      },
+      {
+        "key": "B",
+        "text": "57"
+      },
+      {
+        "key": "C",
+        "text": "56"
+      },
+      {
+        "key": "D",
+        "text": "69"
+      },
+      {
+        "key": "E",
+        "text": "49"
+      }
+    ],
+    "correctKey": "B",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 9 (30, 39, 48), sehingga suku ke-8 adalah 48 + 9 = 57."
+  },
+  {
+    "id": "TIU-107",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 29, 6, 33, 12, 37, 24, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "39"
+      },
+      {
+        "key": "B",
+        "text": "45"
+      },
+      {
+        "key": "C",
+        "text": "41"
+      },
+      {
+        "key": "D",
+        "text": "35"
+      },
+      {
+        "key": "E",
+        "text": "29"
+      }
+    ],
+    "correctKey": "C",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 4 (29, 33, 37), sehingga suku ke-8 adalah 37 + 4 = 41."
+  },
+  {
+    "id": "TIU-108",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 31, 8, 36, 16, 41, 32, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "46"
+      },
+      {
+        "key": "B",
+        "text": "50"
+      },
+      {
+        "key": "C",
+        "text": "52"
+      },
+      {
+        "key": "D",
+        "text": "49"
+      },
+      {
+        "key": "E",
+        "text": "48"
+      }
+    ],
+    "correctKey": "A",
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 5 (31, 36, 41), sehingga suku ke-8 adalah 41 + 5 = 46."
+  },
+  {
+    "id": "TIU-109",
+    "category": "TIU",
+    "subtopic": "Deret Angka",
+    "difficulty": "Sulit",
+    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 11, 10, 17, 20, 23, 40, ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "44"
+      },
+      {
+        "key": "B",
+        "text": "29"
+      },
+      {
+        "key": "C",
+        "text": "28"
+      },
+      {
+        "key": "D",
+        "text": "17"
       },
       {
         "key": "E",
@@ -13730,193 +13916,7 @@
       }
     ],
     "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (6, 12, 24, 48). Larik genap ditambah 6 (20, 26, 32), sehingga suku ke-8 adalah 32 + 6 = 38."
-  },
-  {
-    "id": "TIU-104",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 7, 22, 14, 29, 28, 36, 56, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "53"
-      },
-      {
-        "key": "B",
-        "text": "35"
-      },
-      {
-        "key": "C",
-        "text": "58"
-      },
-      {
-        "key": "D",
-        "text": "42"
-      },
-      {
-        "key": "E",
-        "text": "43"
-      }
-    ],
-    "correctKey": "E",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (7, 14, 28, 56). Larik genap ditambah 7 (22, 29, 36), sehingga suku ke-8 adalah 36 + 7 = 43."
-  },
-  {
-    "id": "TIU-105",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 8, 24, 16, 32, 32, 40, 64, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "48"
-      },
-      {
-        "key": "B",
-        "text": "51"
-      },
-      {
-        "key": "C",
-        "text": "49"
-      },
-      {
-        "key": "D",
-        "text": "63"
-      },
-      {
-        "key": "E",
-        "text": "46"
-      }
-    ],
-    "correctKey": "A",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (8, 16, 32, 64). Larik genap ditambah 8 (24, 32, 40), sehingga suku ke-8 adalah 40 + 8 = 48."
-  },
-  {
-    "id": "TIU-106",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 9, 26, 18, 35, 36, 44, 72, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "68"
-      },
-      {
-        "key": "B",
-        "text": "53"
-      },
-      {
-        "key": "C",
-        "text": "52"
-      },
-      {
-        "key": "D",
-        "text": "65"
-      },
-      {
-        "key": "E",
-        "text": "45"
-      }
-    ],
-    "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (9, 18, 36, 72). Larik genap ditambah 9 (26, 35, 44), sehingga suku ke-8 adalah 44 + 9 = 53."
-  },
-  {
-    "id": "TIU-107",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 3, 28, 6, 32, 12, 36, 24, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "38"
-      },
-      {
-        "key": "B",
-        "text": "44"
-      },
-      {
-        "key": "C",
-        "text": "40"
-      },
-      {
-        "key": "D",
-        "text": "34"
-      },
-      {
-        "key": "E",
-        "text": "28"
-      }
-    ],
-    "correctKey": "C",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (3, 6, 12, 24). Larik genap ditambah 4 (28, 32, 36), sehingga suku ke-8 adalah 36 + 4 = 40."
-  },
-  {
-    "id": "TIU-108",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 4, 30, 8, 35, 16, 40, 32, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "45"
-      },
-      {
-        "key": "B",
-        "text": "49"
-      },
-      {
-        "key": "C",
-        "text": "51"
-      },
-      {
-        "key": "D",
-        "text": "48"
-      },
-      {
-        "key": "E",
-        "text": "47"
-      }
-    ],
-    "correctKey": "A",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (4, 8, 16, 32). Larik genap ditambah 5 (30, 35, 40), sehingga suku ke-8 adalah 40 + 5 = 45."
-  },
-  {
-    "id": "TIU-109",
-    "category": "TIU",
-    "subtopic": "Deret Angka",
-    "difficulty": "Sulit",
-    "question": "Tentukan suku ke-8 dari pola bilangan berikut: 5, 10, 10, 16, 20, 22, 40, ...",
-    "options": [
-      {
-        "key": "A",
-        "text": "43"
-      },
-      {
-        "key": "B",
-        "text": "28"
-      },
-      {
-        "key": "C",
-        "text": "27"
-      },
-      {
-        "key": "D",
-        "text": "16"
-      },
-      {
-        "key": "E",
-        "text": "29"
-      }
-    ],
-    "correctKey": "B",
-    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 6 (10, 16, 22), sehingga suku ke-8 adalah 22 + 6 = 28."
+    "explanation": "Deret menggunakan dua larik selang-seling. Larik ganjil dikali 2 (5, 10, 20, 40). Larik genap ditambah 6 (11, 17, 23), sehingga suku ke-8 adalah 23 + 6 = 29."
   },
   {
     "id": "TIU-110",
@@ -16066,11 +16066,11 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "C",
@@ -16097,7 +16097,7 @@
     "options": [
       {
         "key": "A",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "B",
@@ -16105,7 +16105,7 @@
       },
       {
         "key": "C",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "D",
@@ -16132,7 +16132,7 @@
       },
       {
         "key": "B",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "C",
@@ -16140,7 +16140,7 @@
       },
       {
         "key": "D",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "E",
@@ -16163,7 +16163,7 @@
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
@@ -16175,7 +16175,7 @@
       },
       {
         "key": "E",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       }
     ],
     "correctKey": "D",
@@ -16190,11 +16190,11 @@
     "options": [
       {
         "key": "A",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
@@ -16221,7 +16221,7 @@
     "options": [
       {
         "key": "A",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "B",
@@ -16229,7 +16229,7 @@
       },
       {
         "key": "C",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "D",
@@ -16260,7 +16260,7 @@
       },
       {
         "key": "C",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "D",
@@ -16268,7 +16268,7 @@
       },
       {
         "key": "E",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       }
     ],
     "correctKey": "B",
@@ -16283,11 +16283,11 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "C",
@@ -16314,7 +16314,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
@@ -16326,7 +16326,7 @@
       },
       {
         "key": "D",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "E",
@@ -16345,11 +16345,11 @@
     "options": [
       {
         "key": "A",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
@@ -16380,7 +16380,7 @@
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
@@ -16388,7 +16388,7 @@
       },
       {
         "key": "D",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "E",
@@ -16419,11 +16419,11 @@
       },
       {
         "key": "D",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "E",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       }
     ],
     "correctKey": "A",
@@ -16446,11 +16446,11 @@
       },
       {
         "key": "C",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "D",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "E",
@@ -16469,7 +16469,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
@@ -16485,7 +16485,7 @@
       },
       {
         "key": "E",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       }
     ],
     "correctKey": "D",
@@ -16512,11 +16512,11 @@
       },
       {
         "key": "D",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "E",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       }
     ],
     "correctKey": "A",
@@ -16535,7 +16535,7 @@
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
@@ -16547,7 +16547,7 @@
       },
       {
         "key": "E",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       }
     ],
     "correctKey": "C",
@@ -16562,7 +16562,7 @@
     "options": [
       {
         "key": "A",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "B",
@@ -16570,7 +16570,7 @@
       },
       {
         "key": "C",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "D",
@@ -16601,11 +16601,11 @@
       },
       {
         "key": "C",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "D",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "E",
@@ -16636,11 +16636,11 @@
       },
       {
         "key": "D",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "E",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       }
     ],
     "correctKey": "A",
@@ -16659,7 +16659,7 @@
       },
       {
         "key": "B",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "C",
@@ -16667,7 +16667,7 @@
       },
       {
         "key": "D",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "E",
@@ -16686,7 +16686,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
@@ -16694,7 +16694,7 @@
       },
       {
         "key": "C",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "D",
@@ -16721,7 +16721,7 @@
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
@@ -16733,7 +16733,7 @@
       },
       {
         "key": "E",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       }
     ],
     "correctKey": "D",
@@ -16752,11 +16752,11 @@
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "D",
@@ -16779,7 +16779,7 @@
     "options": [
       {
         "key": "A",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "B",
@@ -16795,7 +16795,7 @@
       },
       {
         "key": "E",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       }
     ],
     "correctKey": "C",
@@ -16810,11 +16810,11 @@
     "options": [
       {
         "key": "A",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
@@ -16845,7 +16845,7 @@
       },
       {
         "key": "B",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "C",
@@ -16853,7 +16853,7 @@
       },
       {
         "key": "D",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "E",
@@ -16872,7 +16872,7 @@
     "options": [
       {
         "key": "A",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "B",
@@ -16880,7 +16880,7 @@
       },
       {
         "key": "C",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "D",
@@ -16903,7 +16903,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
@@ -16915,7 +16915,7 @@
       },
       {
         "key": "D",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "E",
@@ -16934,11 +16934,11 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "C",
@@ -16965,11 +16965,11 @@
     "options": [
       {
         "key": "A",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
@@ -16996,7 +16996,7 @@
     "options": [
       {
         "key": "A",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "B",
@@ -17004,7 +17004,7 @@
       },
       {
         "key": "C",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "D",
@@ -17027,7 +17027,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
@@ -17039,7 +17039,7 @@
       },
       {
         "key": "D",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "E",
@@ -17062,11 +17062,11 @@
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "D",
@@ -17093,11 +17093,11 @@
       },
       {
         "key": "B",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "C",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "D",
@@ -17124,7 +17124,7 @@
       },
       {
         "key": "B",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "C",
@@ -17136,7 +17136,7 @@
       },
       {
         "key": "E",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       }
     ],
     "correctKey": "D",
@@ -17155,7 +17155,7 @@
       },
       {
         "key": "B",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "C",
@@ -17167,7 +17167,7 @@
       },
       {
         "key": "E",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       }
     ],
     "correctKey": "A",
@@ -17186,11 +17186,11 @@
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "D",
@@ -17213,7 +17213,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
@@ -17221,7 +17221,7 @@
       },
       {
         "key": "C",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "D",
@@ -17248,7 +17248,7 @@
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
@@ -17256,7 +17256,7 @@
       },
       {
         "key": "D",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "E",
@@ -17275,11 +17275,11 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "C",
@@ -17314,7 +17314,7 @@
       },
       {
         "key": "C",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "D",
@@ -17322,7 +17322,7 @@
       },
       {
         "key": "E",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       }
     ],
     "correctKey": "B",
@@ -17337,7 +17337,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
@@ -17345,7 +17345,7 @@
       },
       {
         "key": "C",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "D",
@@ -17368,7 +17368,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
@@ -17384,7 +17384,7 @@
       },
       {
         "key": "E",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       }
     ],
     "correctKey": "D",
@@ -17403,7 +17403,7 @@
       },
       {
         "key": "B",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "C",
@@ -17415,7 +17415,7 @@
       },
       {
         "key": "E",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       }
     ],
     "correctKey": "A",
@@ -17430,7 +17430,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Hubungan x dan y tidak dapat ditentukan"
+        "text": "2x = y"
       },
       {
         "key": "B",
@@ -17442,7 +17442,7 @@
       },
       {
         "key": "D",
-        "text": "x + y = 0"
+        "text": "x = 2y"
       },
       {
         "key": "E",

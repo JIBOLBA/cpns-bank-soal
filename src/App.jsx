@@ -34,11 +34,19 @@ export default function App() {
   });
 
   useEffect(() => {
-    localStorage.setItem('cpns_bookmarks', JSON.stringify(bookmarks));
+    try {
+      localStorage.setItem('cpns_bookmarks', JSON.stringify(bookmarks));
+    } catch {
+      // Abaikan jika penyimpanan penuh / mode privat
+    }
   }, [bookmarks]);
 
   useEffect(() => {
-    localStorage.setItem('cpns_cat_history', JSON.stringify(history));
+    try {
+      localStorage.setItem('cpns_cat_history', JSON.stringify(history));
+    } catch {
+      // Abaikan jika penyimpanan penuh / mode privat
+    }
   }, [history]);
 
   const toggleBookmark = (id) => {
@@ -46,7 +54,8 @@ export default function App() {
   };
 
   const handleSaveResult = (result) => {
-    setHistory((prev) => [result, ...prev].slice(0, 20));
+    const uid = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
+    setHistory((prev) => [{ ...result, id: uid }, ...prev].slice(0, 20));
   };
 
   const navItems = [

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,6 +10,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { CATEGORIES, QUESTIONS } from '../data/questions';
+import { shuffle } from '../utils/array';
 
 export default function PracticeView() {
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -20,11 +21,7 @@ export default function PracticeView() {
   const [finished, setFinished] = useState(false);
 
   const startPractice = (cat, limit = questionCount) => {
-    const pool = cat === 'ALL' ? [...QUESTIONS] : QUESTIONS.filter((q) => q.category === cat);
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
+    const pool = shuffle(cat === 'ALL' ? QUESTIONS : QUESTIONS.filter((q) => q.category === cat));
     setPracticeQuestions(pool.slice(0, Math.min(limit, pool.length)));
     setSelectedCategory(cat);
     setCurrentIndex(0);
@@ -155,7 +152,7 @@ export default function PracticeView() {
               </div>
             </div>
             <div style={{ background: 'var(--bg)', padding: 14, borderRadius: 12 }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-light)' }}>Jawaban Optimal</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-light)' }}>Jawaban Optimal (Benar / Poin 5)</div>
               <div className="tabular-nums" style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--success)' }}>
                 {correctCount} <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-light)' }}>/ {practiceQuestions.length}</span>
               </div>
@@ -184,6 +181,18 @@ export default function PracticeView() {
   }
 
   const currentQ = practiceQuestions[currentIndex];
+  if (!currentQ) {
+    return (
+      <div style={{ marginTop: 24 }}>
+        <div className="card" style={{ textAlign: 'center', padding: 32 }}>
+          <p style={{ marginBottom: 12 }}>Tidak ada soal tersedia untuk kategori ini.</p>
+          <button type="button" className="btn btn-outline" onClick={() => setSelectedCategory(null)}>
+            Kembali
+          </button>
+        </div>
+      </div>
+    );
+  }
   const chosen = answers[currentQ.id];
   const isTKP = currentQ.category === 'TKP';
   const progress = Math.round(((currentIndex + 1) / practiceQuestions.length) * 100);
