@@ -11,10 +11,16 @@ export default function FeedbackView({ feedbacks, onAddFeedback, onClearFeedback
   const [hoverRating, setHoverRating] = useState(0);
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!message.trim()) return;
+    if (!message.trim() || submitting) return;
+
+    setSubmitError('');
+    setSubmitted(false);
+    setSubmitting(true);
 
     const entry = {
       id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}`,
@@ -29,9 +35,15 @@ export default function FeedbackView({ feedbacks, onAddFeedback, onClearFeedback
       }),
     };
 
-    onAddFeedback(entry);
-    setSubmitted(true);
-    setMessage('');
+    try {
+      await onAddFeedback(entry);
+      setSubmitted(true);
+      setMessage('');
+    } catch (err) {
+      setSubmitError(err?.message || 'Gagal mengirim reviu. Silakan coba lagi atau kirim via Email.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const buildMailtoUrl = () => {
@@ -171,6 +183,23 @@ export default function FeedbackView({ feedbacks, onAddFeedback, onClearFeedback
             />
           </div>
 
+          {submitError && (
+            <div
+              role="alert"
+              style={{
+                padding: '10px 12px',
+                borderRadius: 10,
+                background: 'var(--danger-soft)',
+                color: 'var(--danger)',
+                fontSize: '0.86rem',
+                fontWeight: 600,
+                marginBottom: 12,
+              }}
+            >
+              {submitError}
+            </div>
+          )}
+
           {submitted && (
             <div
               style={{
@@ -187,14 +216,14 @@ export default function FeedbackView({ feedbacks, onAddFeedback, onClearFeedback
               }}
             >
               <CheckCircle2 size={16} />
-              Terima kasih! Reviu Anda tersimpan. Klik tombol di samping jika ingin mengirim langsung ke email admin.
+              Terima kasih! Reviu Anda berhasil dikirim dan tersimpan.
             </div>
           )}
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <button type="submit" className="btn btn-primary" style={{ flex: 1 }}>
+            <button type="submit" className="btn btn-primary" style={{ flex: 1 }} disabled={submitting}>
               <Send size={15} />
-              Simpan Reviu
+              {submitting ? 'Mengirim...' : 'Simpan & Kirim Reviu'}
             </button>
 
             <a

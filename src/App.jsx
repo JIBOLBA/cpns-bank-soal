@@ -127,10 +127,10 @@ export default function App() {
     };
   }, [storageUserId]);
 
-  const handleAddFeedback = (entry) => {
+  const handleAddFeedback = async (entry) => {
     const next = [entry, ...feedbacks].slice(0, 50);
     setFeedbacks(next);
-    addFeedbackEntry(storageUserId, entry, next);
+    await addFeedbackEntry(storageUserId, entry, next);
   };
 
   const toggleSaveFormasi = (id) => {

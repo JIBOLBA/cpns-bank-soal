@@ -161,18 +161,31 @@ export async function loadFeedbacksList() {
 
 export async function addFeedbackEntry(userId, entry, nextList) {
   setLocal('cpns_feedbacks', nextList);
-  if (canUseCloud(userId)) {
-    try {
-      await supabase.from('feedbacks').insert({
-        user_id: userId,
-        name: entry.name,
-        category: entry.category,
-        rating: entry.rating,
-        message: entry.message,
-      });
-    } catch {
-      // Abaikan
-    }
+  const web3Key = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
+
+  if (isSupabaseConfigured && supabase) {
+    const { error } = await supabase.from('feedbacks').insert({
+      user_id: userId && userId !== 'guest' ? userId : null,
+      name: entry.name,
+      category: entry.category,
+      rating: entry.rating,
+      message: entry.message,
+    });
+    if (error) throw new Error(error.message);
+  }
+
+  if (web3Key) {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_key: web3Key,
+        subject: `[SiapCPNS - ${entry.category}] ${entry.rating}/5 dari ${entry.name}`,
+        from_name: entry.name,
+        message: `Kategori: ${entry.category}\nRating: ${entry.rating}/5\n\n${entry.message}`,
+      }),
+    });
+    if (!res.ok) throw new Error('Gagal mengirim email ke admin.');
   }
 }
 

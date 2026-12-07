@@ -155,9 +155,13 @@ create policy "Admin dapat melihat semua saran"
   using (public.is_admin());
 
 drop policy if exists "User login dapat mengirim saran" on public.feedbacks;
-create policy "User login dapat mengirim saran"
+drop policy if exists "Pengunjung dapat mengirim saran" on public.feedbacks;
+create policy "Pengunjung dapat mengirim saran"
   on public.feedbacks for insert
-  with check (auth.uid() = user_id);
+  with check (
+    char_length(message) between 1 and 1000
+    and rating between 1 and 5
+  );
 
 drop policy if exists "Admin dapat menghapus saran" on public.feedbacks;
 create policy "Admin dapat menghapus saran"
