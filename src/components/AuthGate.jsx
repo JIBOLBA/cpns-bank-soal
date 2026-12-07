@@ -12,12 +12,33 @@ async function hashPassword(password) {
   return btoa(unescape(encodeURIComponent(password)));
 }
 
-function loadUsers() {
+const ADMIN_EMAIL = 'admin@siapcpns.id';
+const ADMIN_DEFAULT_PASS = 'admin123';
+
+async function loadUsers() {
+  let users = [];
   try {
-    return JSON.parse(localStorage.getItem('cpns_users') || '[]');
+    users = JSON.parse(localStorage.getItem('cpns_users') || '[]');
   } catch {
-    return [];
+    users = [];
   }
+  if (!users.some((u) => u.email === ADMIN_EMAIL)) {
+    const adminHash = await hashPassword(ADMIN_DEFAULT_PASS);
+    users = [
+      {
+        id: 'admin-default',
+        name: 'Administrator SiapCPNS',
+        email: ADMIN_EMAIL,
+        targetInstansi: 'Admin Pengelola',
+        role: 'admin',
+        passwordHash: adminHash,
+        createdAt: new Date().toISOString(),
+      },
+      ...users,
+    ];
+    saveUsers(users);
+  }
+  return users;
 }
 
 function saveUsers(users) {
@@ -53,7 +74,7 @@ export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
 
     setSubmitting(true);
     try {
-      const users = loadUsers();
+      const users = await loadUsers();
       const user = users.find((u) => u.email === normalizedEmail);
       if (!user) {
         setError('Email belum terdaftar. Silakan daftar akun terlebih dahulu.');
@@ -71,6 +92,7 @@ export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
         id: user.id,
         name: user.name,
         email: user.email,
+        role: user.role || (user.email === ADMIN_EMAIL ? 'admin' : 'user'),
         targetInstansi: user.targetInstansi || '',
       };
       onAuthenticated(sessionUser);
@@ -106,7 +128,7 @@ export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
 
     setSubmitting(true);
     try {
-      const users = loadUsers();
+      const users = await loadUsers();
       if (users.some((u) => u.email === normalizedEmail)) {
         setError('Email sudah terdaftar. Silakan masuk menggunakan akun Anda.');
         setSubmitting(false);
@@ -119,6 +141,7 @@ export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
         name: cleanName,
         email: normalizedEmail,
         targetInstansi: targetInstansi.trim(),
+        role: 'user',
         passwordHash,
         createdAt: new Date().toISOString(),
       };
@@ -128,6 +151,7 @@ export default function AuthGate({ onAuthenticated, theme, onToggleTheme }) {
         id: newUser.id,
         name: newUser.name,
         email: newUser.email,
+        role: newUser.role,
         targetInstansi: newUser.targetInstansi,
       });
     } catch {

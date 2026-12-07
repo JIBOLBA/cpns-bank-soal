@@ -15,6 +15,7 @@ import {
   MessageSquare,
   Moon,
   QrCode,
+  Shield,
   ShieldCheck,
   Sun,
   Trash2,
@@ -29,6 +30,7 @@ import FormasiView from './components/FormasiView';
 import SupportModal from './components/SupportModal';
 import FeedbackView from './components/FeedbackView';
 import AuthGate from './components/AuthGate';
+import AdminView from './components/AdminView';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -187,6 +189,7 @@ export default function App() {
     { id: 'timeline', label: 'Jadwal 2026', icon: Calendar },
     { id: 'history', label: 'Riwayat Skor', icon: History },
     { id: 'feedback', label: 'Saran & Reviu', icon: MessageSquare },
+    ...(currentUser.role === 'admin' ? [{ id: 'admin', label: 'Admin', icon: Shield }] : []),
   ];
 
   return (
@@ -467,6 +470,14 @@ export default function App() {
             feedbacks={feedbacks}
             onAddFeedback={handleAddFeedback}
             onClearFeedbacks={() => setFeedbacks([])}
+          />
+        )}
+
+        {activeTab === 'admin' && currentUser.role === 'admin' && (
+          <AdminView
+            currentUser={currentUser}
+            feedbacks={feedbacks}
+            onDeleteFeedback={(id) => setFeedbacks((prev) => prev.filter((f) => f.id !== id))}
           />
         )}
 
