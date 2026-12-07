@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ExternalLink, MessageSquarePlus, Send, Star, Trash2 } from 'lucide-react';
-
-const GITHUB_ISSUES_URL = 'https://github.com/JIBOLBA/cpns-bank-soal/issues/new';
+import { CheckCircle2, Mail, MessageSquarePlus, Send, Star, Trash2 } from 'lucide-react';
+import { SUPPORT_CONFIG } from '../data/supportConfig';
 
 const CATEGORIES = ['Reviu Umum', 'Saran Fitur', 'Koreksi Soal', 'Laporan Bug'];
 
@@ -35,17 +34,17 @@ export default function FeedbackView({ feedbacks, onAddFeedback, onClearFeedback
     setMessage('');
   };
 
-  const buildGitHubIssueUrl = () => {
-    const title = `[${category}] ${rating}/5 Bintang — ${name.trim() || 'Pejuang CASN'}`;
+  const buildMailtoUrl = () => {
+    const subject = `[SiapCPNS - ${category}] ${rating}/5 Bintang — ${name.trim() || 'Pejuang CASN'}`;
     const body = [
-      `**Kategori:** ${category}`,
-      `**Rating:** ${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} (${rating}/5)`,
-      `**Nama:** ${name.trim() || 'Pejuang CASN'}`,
+      `Kategori: ${category}`,
+      `Rating: ${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} (${rating}/5)`,
+      `Nama: ${name.trim() || 'Pejuang CASN'}`,
       '',
-      '**Saran / Reviu:**',
+      'Saran / Reviu:',
       message.trim() || '(Tulis saran atau reviu Anda di sini)',
     ].join('\n');
-    return `${GITHUB_ISSUES_URL}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${SUPPORT_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const avgRating =
@@ -188,7 +187,7 @@ export default function FeedbackView({ feedbacks, onAddFeedback, onClearFeedback
               }}
             >
               <CheckCircle2 size={16} />
-              Terima kasih! Reviu Anda tersimpan. Klik tombol kanan jika ingin mengirim langsung ke pengembang via GitHub.
+              Terima kasih! Reviu Anda tersimpan. Klik tombol di samping jika ingin mengirim langsung ke email admin.
             </div>
           )}
 
@@ -199,13 +198,12 @@ export default function FeedbackView({ feedbacks, onAddFeedback, onClearFeedback
             </button>
 
             <a
-              href={buildGitHubIssueUrl()}
-              target="_blank"
-              rel="noreferrer"
+              href={buildMailtoUrl()}
               className="btn btn-outline"
-              title="Kirim langsung ke daftar Issues pengembang di GitHub"
+              title="Kirim saran/reviu langsung ke email admin"
             >
-              Kirim ke Pengembang <ExternalLink size={14} />
+              <Mail size={15} />
+              Kirim via Email
             </a>
           </div>
         </form>
